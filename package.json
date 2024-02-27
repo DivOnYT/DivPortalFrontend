@@ -4,13 +4,6 @@
   "version": "1.0.0",
   "description": "A Software shop",
   "main": ".webpack/main",
-  "config": {
-    "forge": {
-      "packagerConfig": {
-        "icon": "path/to/your/icon.ico"
-      }
-    }
-  },
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
