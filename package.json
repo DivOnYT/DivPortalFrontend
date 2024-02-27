@@ -1,9 +1,16 @@
 {
-  "name": "div-portal3",
-  "productName": "div-portal3",
+  "name": "DivPortal",
+  "productName": "DivPortal",
   "version": "1.0.0",
-  "description": "My Electron application description",
+  "description": "A Software shop",
   "main": ".webpack/main",
+  "config": {
+    "forge": {
+      "packagerConfig": {
+        "icon": "path/to/your/icon.ico"
+      }
+    }
+  },
   "scripts": {
     "start": "electron-forge start",
     "package": "electron-forge package",
