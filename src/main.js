@@ -1,7 +1,5 @@
-const { app, BrowserWindow, screen } = require('electron');
+const { app, BrowserWindow, screen, ipcMain } = require('electron');
 const path = require('path');
-
-
 
 const createWindow = () => {
   // Get the primary display's size
@@ -18,6 +16,7 @@ const createWindow = () => {
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
       nodeIntegration: true,
+      contextIsolation: false
     },
   });
 
@@ -25,11 +24,26 @@ const createWindow = () => {
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
   mainWindow.on('ready-to-show', mainWindow.show);
 
+  ipcMain.on('fermer-application', () => {
+    mainWindow.close();
+  });
+
+  ipcMain.on('minimze-application', () => {
+    mainWindow.minimize();
+  })
+
+  ipcMain.on('extend-application', () => {
+    if (!mainWindow.isMaximized()) {
+      mainWindow.maximize();
+    }
+  });
+
   // Open the DevTools.
   //mainWindow.webContents.openDevTools();
 };
 
 app.whenReady().then(createWindow)
+
 
 
 //app.on('ready', createWindow);

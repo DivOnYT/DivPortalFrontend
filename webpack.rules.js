@@ -17,13 +17,19 @@ module.exports = [
     },
   },
   {
-    test: /\.jsx?$/,
+    test: /\.(jsx|)?$/,
     use: {
       loader: "babel-loader",
       options: {
         exclude: /node_modules/,
         presets: ['@babel/preset-react']
       }
+    }
+  },
+  {
+    test: /\.(png|jpg|gif)$/i,
+    use: {
+      loader: 'file-loader',
     }
   }
   // Put your webpack loader rules in this array.  This is where you would put
