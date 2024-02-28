@@ -33,9 +33,8 @@ const App = () => {
                 <h1 className={"Title"}>DivPortal v{version[0]}</h1>
                 <div className={"CloseButtonContainer"}>
                     <button className={'CloseButton'} onClick={closeApp}>X</button>
-                    <img src={MyImage} width={20} height={20} alt={"Salut"}/>
-                    <button className={'CloseButton'} onClick={minimizeApp}>-</button>
-                    <button className={'CloseButton'} onClick={extendApp}>+</button>
+                    <button className={'Button'} onClick={extendApp}>+</button>
+                    <button className={'Button'} onClick={minimizeApp}>-</button>
                 </div>
             </div>
 

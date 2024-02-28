@@ -10,9 +10,12 @@ const createWindow = () => {
     width: width,
     height: height,
     autoHideMenuBar: true,
-    icon: path.join(__dirname, 'Logo.ico'),
+    icon: 'Logo.ico',
     show: false,
     frame: false,
+    minWidth: 1080,
+    minHeight: 700,
+    icon: "./assets/Logo.ico",
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
       nodeIntegration: true,
@@ -33,7 +36,9 @@ const createWindow = () => {
   })
 
   ipcMain.on('extend-application', () => {
-    if (!mainWindow.isMaximized()) {
+    if (mainWindow.isMaximized()) {
+      mainWindow.unmaximize();
+    } else {
       mainWindow.maximize();
     }
   });
