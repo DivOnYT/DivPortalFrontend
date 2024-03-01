@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
-import Home from './components/Home.jsx';
+import Home from './Screens/Home/Home.jsx';
 import './index.css'
 
 import MyImage from "../assets/Logo.png"
