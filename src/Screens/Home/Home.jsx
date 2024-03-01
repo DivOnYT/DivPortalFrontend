@@ -5,26 +5,6 @@ import { Button } from "react-bootstrap";
 const Home = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [csrfToken, setCsrfToken] = useState('');
-
-    useEffect(() => {
-        const fetchCSRFToken = async () => {
-            try {
-                const response = await fetch('http://192.168.178.88:5000/csrf-token', {
-                    method: 'GET',
-                });
-
-                const { csrf_token } = await response.json();
-
-                console.log(csrf_token)
-                setCsrfToken(c => csrf_token);
-            } catch (error) {
-                console.error('Error fetching CSRF token:', error);
-            }
-        };
-
-        fetchCSRFToken();
-    }, []);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -39,7 +19,6 @@ const Home = () => {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                    'X-CSRFToken': csrfToken,
                 },
                 body: JSON.stringify(formData),
             });
