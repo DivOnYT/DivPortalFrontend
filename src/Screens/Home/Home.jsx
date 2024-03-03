@@ -32,27 +32,31 @@ const Home = () => {
 
     return (
         <div className={'mainDiv'}>
-            <h1>Texte1</h1>
-            <p>Paragraphe 1</p>
-            <label>
-                Email :
-                <input
-                    type={'text'}
-                    name={'name'}
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                />
-            </label>
-            <label>
-                Password
-                <input
-                    type={'password'}
-                    name={'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                />
-            </label>
-            <Button onClick={handleSubmit}>Submit</Button>
+            <div className={"LoginFrame"}>
+                <h1>Login</h1>
+                <p>We're glad to see you back !!</p>
+                <div className={"LoginInputs"}>
+                    <label>
+                        E-MAIL
+                    </label>
+                    <input
+                        type={'text'}
+                        name={'name'}
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                    />
+                    <label>
+                        PASSWORD
+                    </label>
+                    <input
+                        type={'password'}
+                        name={'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                    />
+                </div>
+                <Button onClick={handleSubmit}>Submit</Button>
+            </div>
         </div>
     );
 };

@@ -4,6 +4,7 @@ body {
   margin: auto;
   -webkit-app-region: no-drag;
   overflow: hidden;
+  user-select: none;
 }
 
 .NavBarMainDiv {
@@ -22,7 +23,6 @@ body {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
-
 }
 
 .MainDiv {
@@ -62,3 +62,4 @@ body {
 .NavBarMainDiv .Button:hover {
   background: grey;
 }
+
