@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import './Home.css';
+import './Login.css';
 import { Button } from "react-bootstrap";
 
-const Home = () => {
+const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
 
@@ -42,7 +42,6 @@ const Home = () => {
                     <input
                         type={'text'}
                         name={'name'}
-                        value={email}
                         onChange={(e) => setEmail(e.target.value)}
                     />
                     <label>
@@ -51,14 +50,16 @@ const Home = () => {
                     <input
                         type={'password'}
                         name={'password'}
-                        value={password}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                    <div className={"LoginButton"} onClick={handleSubmit}>
+                        <p>Login</p>
+                    </div>
+                    <p className={"RegisterText"}>Need an Account ? <a>Register</a></p>
                 </div>
-                <Button onClick={handleSubmit}>Submit</Button>
             </div>
         </div>
     );
 };
 
-export default Home;
+export default Login;

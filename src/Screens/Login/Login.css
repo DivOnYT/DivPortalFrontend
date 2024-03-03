@@ -1,0 +1,100 @@
+.mainDiv {
+    background: #5865f1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    backdrop-filter: blur(20px);
+    flex-direction: row;
+    align-items: center;
+}
+
+.LoginFrame {
+    width: 25%;
+    height: auto;
+    max-width: 50%;
+    max-height: 80%;
+    background-color: #393d48;
+    box-shadow: 4px -4px 50px #939AA3;
+    margin: auto;
+    border-radius: 8px;
+    text-align: center;
+    font-family: "Inter Semi Bold";
+    font-weight: bold;
+    font-size: 20px;
+    color: hsl( 0 calc( 1 * 0%) 100% / 1);
+}
+
+.LoginFrame .LoginInputs {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    width: 80%;
+    gap: 15px;
+}
+
+.LoginFrame .LoginInputs label,
+.LoginFrame p {
+    color: hsl( 215 calc( 1 * 8.8%) 73.3% / 1);
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 20px;
+    width: 100%;
+}
+
+.LoginFrame .LoginInputs label {
+    text-align: left;
+}
+
+.LoginFrame .LoginInputs input {
+    background: #1e1f22;
+    width: 100%;
+    height: 40px;
+    max-height: 40px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    color: #939AA3;
+    padding-left: 10px;
+    font-size: 15px;
+}
+
+.LoginFrame .LoginButton {
+    margin-top: 20px;
+    margin-bottom: 0px;
+    outline: none;
+    border: none;
+    background: #5865f1;
+    width: auto;
+    height: 45px;
+    border-radius: 5px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.LoginFrame .LoginButton:hover {
+    background: hsl( 235 calc( 1 * 46.7%) 44.1% / 1);
+    cursor: pointer;
+}
+
+.LoginFrame .LoginButton p {
+    margin: 0;
+    color: hsl( 0 calc( 1 * 0%) 100% / 1);
+}
+
+.LoginFrame .RegisterText {
+    text-align: left;
+    margin-top:0;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.LoginFrame .RegisterText a {
+    color: hsl( 200 calc( 1 * 100%) 49.4% / 1);
+    text-decoration: none;
+}
+.LoginFrame .RegisterText a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
-import Home from './Screens/Home/Home.jsx';
+import Login from './Screens/Login/Login.jsx';
 import './index.css'
 
 import MyImage from "../assets/Logo.png"
@@ -40,7 +40,7 @@ const App = () => {
 
             <Router>
                 <Routes>
-                    <Route path="/" element={<Home/>}/>
+                    <Route path="/" element={<Login/>}/>
                 </Routes>
             </Router>
         </div>

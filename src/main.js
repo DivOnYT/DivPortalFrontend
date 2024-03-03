@@ -13,8 +13,8 @@ const createWindow = () => {
     icon: 'Logo.ico',
     show: false,
     frame: false,
-    minWidth: 1080,
-    minHeight: 700,
+    minWidth: 1920,
+    minHeight: 1080,
     icon: "./assets/Logo.ico",
     webPreferences: {
       preload: MAIN_WINDOW_PRELOAD_WEBPACK_ENTRY,
