@@ -1,10 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import './Login.css';
-import { Button } from "react-bootstrap";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "../../components/AuthContext/AuthContext.js"
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const navigate = useNavigate()
+    const {setAuthToken} = useAuth();
+    const { CRSFToken, setCRSFToken } = useAuth();
+    const [ErrorMessage, setErrorMessage] = useState(null);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -23,8 +28,18 @@ const Login = () => {
                 body: JSON.stringify(formData),
             });
 
-            const data = await response.json();
-            console.log(data);
+            const data = await response.json()
+                .then((data) => {
+                    console.log(data, data.token);
+                                if (data.token && data.CSRFToken) {
+                                    setCRSFToken(data.CSRFToken);
+                                    setAuthToken(data.token);
+                                    navigate("/home");
+                                } else {
+                                    setErrorMessage(data.message);
+                                }
+                })
+
         } catch (error) {
             console.error('Error:', error);
         }
@@ -33,7 +48,7 @@ const Login = () => {
     return (
         <div className={'mainDiv'}>
             <div className={"LoginFrame"}>
-                <h1>Login</h1>
+                <h1>Ha, you're back ! </h1>
                 <p>We're glad to see you back !!</p>
                 <div className={"LoginInputs"}>
                     <label>
@@ -52,6 +67,9 @@ const Login = () => {
                         name={'password'}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                    {ErrorMessage &&
+                        <p className={"IncorrectLogin"}>{ErrorMessage}</p>
+                    }
                     <div className={"LoginButton"} onClick={handleSubmit}>
                         <p>Login</p>
                     </div>

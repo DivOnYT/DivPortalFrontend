@@ -2,6 +2,8 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 import Login from './Screens/Login/Login.jsx';
+import Home from './Screens/Home/Home.jsx'
+import {AuthProvider} from './components/AuthContext/AuthContext.js'
 import './index.css'
 
 import MyImage from "../assets/Logo.png"
@@ -39,9 +41,12 @@ const App = () => {
             </div>
 
             <Router>
-                <Routes>
-                    <Route path="/" element={<Login/>}/>
-                </Routes>
+                <AuthProvider>
+                    <Routes>
+                        <Route path="/" element={<Login/>}/>
+                        <Route path="/home" element={<Home/>}/>
+                    </Routes>
+                </AuthProvider>
             </Router>
         </div>
     );

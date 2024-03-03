@@ -24,6 +24,10 @@
     color: hsl( 0 calc( 1 * 0%) 100% / 1);
 }
 
+.LoginFrame h1 {
+    font-family: Calibri;
+}
+
 .LoginFrame .LoginInputs {
     display: flex;
     flex-direction: column;
@@ -58,13 +62,22 @@
     font-size: 15px;
 }
 
+.LoginFrame .LoginInputs .IncorrectLogin {
+    color: hsl( 359 calc( 1 * 87.3%) 59.8% / 1);
+    margin-top: -5px;
+    margin-bottom: -20px;
+    font-size: 20px;
+    font-weight: normal;
+}
+
 .LoginFrame .LoginButton {
     margin-top: 20px;
+    padding-left: 10px;
     margin-bottom: 0px;
     outline: none;
     border: none;
     background: #5865f1;
-    width: auto;
+    width: 100%;
     height: 45px;
     border-radius: 5px;
     text-align: center;

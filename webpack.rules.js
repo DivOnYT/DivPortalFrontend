@@ -17,7 +17,7 @@ module.exports = [
     },
   },
   {
-    test: /\.(jsx|)?$/,
+    test: /\.(jsx|js|)?$/,
     use: {
       loader: "babel-loader",
       options: {

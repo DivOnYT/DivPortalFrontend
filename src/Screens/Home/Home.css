@@ -1,0 +1,33 @@
+.HomeDiv {
+    background: hsl( 235 calc( 1 * 46.7%) 44.1% / 1);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    backdrop-filter: blur(20px);
+    flex-direction: row;
+    align-items: center;
+    margin: auto;
+}
+
+.HomeDiv .LoadingFrame {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    text-align: center;
+}
+
+.HomeDiv .LoadingFrame .LoadingText {
+    display:flex;
+    flex-direction: row;
+    margin: auto;
+    align-items: center;
+}
+.HomeDiv .LoadingFrame .LoadingText h1 {
+    color: #393d48;
+    font-size: 40px;
+    font-weight: bold;
+    font-family: Calibri;
+    margin-right: 10px;
+
+}
