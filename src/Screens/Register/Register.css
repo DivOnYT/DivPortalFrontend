@@ -74,9 +74,9 @@
 }
 
 .RegisterFrame .RegisterButton {
-    margin-top: 20px;
     padding-left: 10px;
     margin-bottom: 0px;
+    margin-top: 10px;
     outline: none;
     border: none;
     background: #5865f1;
@@ -111,6 +111,34 @@
     text-decoration: none;
 }
 .RegisterFrame .LoginText a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.RegisterFrame .RegisterInputs .CheckBoxInput {
+    align-items: center;
+    display: flex;
+    margin-left: -10px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+}
+
+.RegisterFrame .RegisterInputs .CheckBoxInput p {
+    float: left;
+    text-align: left;
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.RegisterFrame .RegisterInputs .CheckBoxInput p a {
+    color: hsl(200 calc(1 * 100%) 49.4% / 1);
+    text-decoration: none;
+
+}
+
+.RegisterFrame .RegisterInputs .CheckBoxInput p a:hover {
     text-decoration: underline;
     cursor: pointer;
 }

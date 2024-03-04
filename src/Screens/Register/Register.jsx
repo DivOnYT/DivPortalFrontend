@@ -2,12 +2,15 @@ import React, { useState, useEffect } from 'react';
 import './Register.css';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
-
+import Checkbox from '@mui/material/Checkbox';
 
 const Register = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [username, setUsername] = useState('');
+    const [conditions, setConditions] = useState(false);
+
+
     const navigate = useNavigate()
     const {setAuthToken, TokenCRSF, token} = useAuth();
     const { CRSFToken, setCRSFToken } = useAuth();
@@ -18,6 +21,10 @@ const Register = () => {
             navigate("/home")
         }
     }, [token, TokenCRSF, navigate]);
+
+    const handleCheckboxChange = () => {
+        setConditions(c => !c);
+    };
 
     const isEmailValid = (email) => {
         const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
@@ -36,7 +43,11 @@ const Register = () => {
         } else if (password == "") {
             setErrorMessage("Please enter a password")
             return;
+        } else if (!conditions) {
+            setErrorMessage("Please accept the terms and conditions");
+            return;
         }
+
         setErrorMessage("")
 
         const formData = {
@@ -100,6 +111,14 @@ const Register = () => {
                         name={'password'}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                    <div className={"CheckBoxInput"}>
+                        <Checkbox
+                            color="primary"
+                            checked={conditions}
+                            onChange={handleCheckboxChange}
+                        />
+                        <p onClick={handleCheckboxChange}>Vous acceptez les <a>Conditions Générales</a>. Et la <a> Politique de confidentialité</a> de DivPortal.</p>
+                    </div>
                     {ErrorMessage &&
                         <p className={"IncorrectRegister"}>{ErrorMessage}</p>
                     }
