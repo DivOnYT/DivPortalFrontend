@@ -1,0 +1,116 @@
+.RegisterDiv {
+    background: #5865f1;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    backdrop-filter: blur(20px);
+    flex-direction: row;
+    align-items: center;
+}
+
+.RegisterFrame {
+    width: 25%;
+    height: auto;
+    max-width: 50%;
+    max-height: 80%;
+    background-color: #393d48;
+    box-shadow: 4px -4px 50px #939AA3;
+    margin: auto;
+    border-radius: 8px;
+    text-align: center;
+    font-family: "Inter Semi Bold";
+    font-weight: bold;
+    font-size: 20px;
+    color: hsl( 0 calc( 1 * 0%) 100% / 1);
+}
+
+.RegisterFrame h1 {
+    font-family: Calibri;
+    width: calc(100% - 10px);
+}
+
+.RegisterFrame .RegisterInputs {
+    display: flex;
+    flex-direction: column;
+    margin: auto;
+    width: 80%;
+    gap: 15px;
+}
+
+.RegisterFrame .RegisterInputs label,
+.RegisterFrame p {
+    color: hsl( 215 calc( 1 * 8.8%) 73.3% / 1);
+    font-family: Calibri;
+    font-weight: bold;
+    font-size: 20px;
+    width: 100%;
+}
+
+.RegisterFrame .RegisterInputs label {
+    text-align: left;
+    margin-bottom: -10px;
+}
+
+.RegisterFrame .RegisterInputs input {
+    background: #1e1f22;
+    width: calc(100% - 10px);
+    height: 40px;
+    max-height: 40px;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    color: #939AA3;
+    padding-left: 10px;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.RegisterFrame .RegisterInputs .IncorrectRegister {
+    color: hsl( 359 calc( 1 * 87.3%) 59.8% / 1);
+    margin-top: -5px;
+    margin-bottom: -20px;
+    font-size: 20px;
+    font-weight: normal;
+}
+
+.RegisterFrame .RegisterButton {
+    margin-top: 20px;
+    padding-left: 10px;
+    margin-bottom: 0px;
+    outline: none;
+    border: none;
+    background: #5865f1;
+    width: calc(100% - 10px);
+    height: 45px;
+    border-radius: 5px;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.RegisterFrame .RegisterButton:hover {
+    background: hsl( 235 calc( 1 * 46.7%) 44.1% / 1);
+    cursor: pointer;
+}
+
+.RegisterFrame .RegisterButton p {
+    margin: 0;
+    color: hsl( 0 calc( 1 * 0%) 100% / 1);
+}
+
+.RegisterFrame .LoginText {
+    text-align: left;
+    margin-top:0;
+    font-size: 18px;
+    margin-bottom: 40px;
+}
+
+.RegisterFrame .LoginText a {
+    color: hsl( 200 calc( 1 * 100%) 49.4% / 1);
+    text-decoration: none;
+}
+.RegisterFrame .LoginText a:hover {
+    text-decoration: underline;
+    cursor: pointer;
+}

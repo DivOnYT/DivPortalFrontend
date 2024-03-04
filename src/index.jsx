@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { HashRouter as Router, Route, Routes } from 'react-router-dom';
 import Login from './Screens/Login/Login.jsx';
 import Home from './Screens/Home/Home.jsx'
+import Register from "./Screens/Register/Register.jsx";
 import {AuthProvider} from './components/AuthContext/AuthContext.js'
 import './index.css'
 
@@ -45,6 +46,7 @@ const App = () => {
                     <Routes>
                         <Route path="/" element={<Login/>}/>
                         <Route path="/home" element={<Home/>}/>
+                        <Route path={"/register"} element={<Register/>}/>
                     </Routes>
                 </AuthProvider>
             </Router>

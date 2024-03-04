@@ -7,12 +7,32 @@ const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const navigate = useNavigate()
-    const {setAuthToken} = useAuth();
+    const {setAuthToken, TokenCRSF, token} = useAuth();
     const { CRSFToken, setCRSFToken } = useAuth();
     const [ErrorMessage, setErrorMessage] = useState(null);
 
+    useEffect(() => {
+        if (token && CRSFToken) {
+            navigate("/home")
+        }
+    }, [token, TokenCRSF, navigate]);
+
+    const isEmailValid = (email) => {
+        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+        return emailRegex.test(email);
+    };
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+
+        if (!isEmailValid(email)) {
+            setErrorMessage("Please enter a valid email address.");
+            return;
+        } else if (password == "") {
+            setErrorMessage("Please enter a password")
+            return;
+        }
+        setErrorMessage("")
 
         const formData = {
             email: email,
@@ -55,9 +75,11 @@ const Login = () => {
                         E-MAIL
                     </label>
                     <input
-                        type={'text'}
-                        name={'name'}
+                        type={'email'}
+                        name={'email'}
                         onChange={(e) => setEmail(e.target.value)}
+                        pattern="[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}"
+                        required
                     />
                     <label>
                         PASSWORD
@@ -73,7 +95,8 @@ const Login = () => {
                     <div className={"LoginButton"} onClick={handleSubmit}>
                         <p>Login</p>
                     </div>
-                    <p className={"RegisterText"}>Need an Account ? <a>Register</a></p>
+                    <p className={"RegisterText"}>Need an Account ? <a
+                        onClick={() => navigate("/register")}>Register</a></p>
                 </div>
             </div>
         </div>

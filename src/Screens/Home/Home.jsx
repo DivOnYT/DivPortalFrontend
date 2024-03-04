@@ -11,11 +11,11 @@ const Home = () => {
     const { TokenCRSF, token } = useAuth();
     const [isLoading, setIsLoading] = useState(true);
 
-    /*useEffect(() => {
+    useEffect(() => {
         if (!token && !TokenCRSF) {
             navigate('/');
         }
-    }, [token, TokenCRSF, navigate]);*/
+    }, [token, TokenCRSF, navigate]);
 
     return (
         <div className={"HomeDiv"}>
@@ -29,7 +29,9 @@ const Home = () => {
                         <PulseLoader style={{verticalAlign: 'middle', marginBottom: '-25px'}} color={'#393d48'}
                                      size={10}/>
                     </div>
+                    <button onClick={() => navigate("/")}>Salut</button>
                 </div>
+
             }
         </div>
     );
