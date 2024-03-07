@@ -1,5 +1,6 @@
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
 const { session } = require('electron')
+const userDataPath = app.getPath('userData');
 
 const createWindow = () => {
   // Get the primary display's size
@@ -28,6 +29,10 @@ const createWindow = () => {
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
   mainWindow.on('ready-to-show', mainWindow.show);
 
+  mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
+    console.error(`Failed to load the web page: ${errorCode} ${errorDescription}`);
+  });
+
   ipcMain.on('fermer-application', () => {
     mainWindow.close();
   });
@@ -44,12 +49,10 @@ const createWindow = () => {
     }
   });
   // Open the DevTools.
-  //mainWindow.webContents.openDevTools();
+  mainWindow.webContents.openDevTools();
 };
 
 app.whenReady().then(createWindow)
-
-
 
 //app.on('ready', createWindow);
 
@@ -69,6 +72,7 @@ app.on('activate', () => {
     createWindow();
   }
 });
+
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and import them here.

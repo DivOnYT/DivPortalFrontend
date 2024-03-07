@@ -1,5 +1,5 @@
 .RegisterDiv {
-    background: #5865f1;
+    background: #1b213d;
     width: 100%;
     height: 100%;
     display: flex;
@@ -14,9 +14,9 @@
     max-width: 50%;
     max-height: 80%;
     background-color: #393d48;
-    box-shadow: 4px -4px 50px #939AA3;
+    box-shadow: 0px 0px 30px #606577;
     margin: auto;
-    border-radius: 8px;
+    border-radius: 10px;
     text-align: center;
     font-family: "Inter Semi Bold";
     font-weight: bold;
@@ -75,6 +75,7 @@
 
 .RegisterFrame .RegisterButton {
     padding-left: 10px;
+    padding-right: 10px;
     margin-bottom: 0px;
     margin-top: 10px;
     outline: none;
@@ -115,7 +116,7 @@
     cursor: pointer;
 }
 
-.RegisterFrame .RegisterInputs .CheckBoxInput {
+.RegisterFrame .RegisterInputs .CheckBoxInputRegister {
     align-items: center;
     display: flex;
     margin-left: -10px;
@@ -123,7 +124,7 @@
     margin-bottom: -10px;
 }
 
-.RegisterFrame .RegisterInputs .CheckBoxInput p {
+.RegisterFrame .RegisterInputs .CheckBoxInputRegister p {
     float: left;
     text-align: left;
     font-family: Calibri;
@@ -132,13 +133,13 @@
     cursor: pointer;
 }
 
-.RegisterFrame .RegisterInputs .CheckBoxInput p a {
+.RegisterFrame .RegisterInputs .CheckBoxInputRegister p a {
     color: hsl(200 calc(1 * 100%) 49.4% / 1);
     text-decoration: none;
 
 }
 
-.RegisterFrame .RegisterInputs .CheckBoxInput p a:hover {
+.RegisterFrame .RegisterInputs .CheckBoxInputRegister p a:hover {
     text-decoration: underline;
     cursor: pointer;
 }

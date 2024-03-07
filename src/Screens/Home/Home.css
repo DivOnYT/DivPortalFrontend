@@ -1,5 +1,5 @@
 .HomeDiv {
-    background: hsl( 235 calc( 1 * 46.7%) 44.1% / 1);
+    background: #1b213d;
     width: 100%;
     height: 100%;
     display: flex;
@@ -29,5 +29,5 @@
     font-weight: bold;
     font-family: Calibri;
     margin-right: 10px;
-
+    color: #FFF;
 }

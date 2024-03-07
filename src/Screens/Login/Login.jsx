@@ -2,67 +2,16 @@ import React, { useState, useEffect } from 'react';
 import './Login.css';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
+import Checkbox from "@mui/material/Checkbox";
 
 const Login = () => {
-    const [email, setEmail] = useState('');
-    const [password, setPassword] = useState('');
+
     const navigate = useNavigate()
-    const {setAuthToken, TokenCRSF, token} = useAuth();
-    const { CRSFToken, setCRSFToken } = useAuth();
-    const [ErrorMessage, setErrorMessage] = useState(null);
+    const { handleLogin, setPassword, stayLogged, setEmail, setStayLogged, ErrorMessage } = useAuth();
 
-    useEffect(() => {
-        if (token && CRSFToken) {
-            navigate("/home")
-        }
-    }, [token, TokenCRSF, navigate]);
 
-    const isEmailValid = (email) => {
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        return emailRegex.test(email);
-    };
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
-        if (!isEmailValid(email)) {
-            setErrorMessage("Please enter a valid email address.");
-            return;
-        } else if (password == "") {
-            setErrorMessage("Please enter a password")
-            return;
-        }
-        setErrorMessage("")
-
-        const formData = {
-            email: email,
-            password: password,
-        };
-
-        try {
-            const response = await fetch('http://192.168.178.88:5000/login', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                },
-                body: JSON.stringify(formData),
-            });
-
-            const data = await response.json()
-                .then((data) => {
-                    console.log(data, data.token);
-                                if (data.token && data.CSRFToken) {
-                                    setCRSFToken(data.CSRFToken);
-                                    setAuthToken(data.token);
-                                    navigate("/home");
-                                } else {
-                                    setErrorMessage(data.message);
-                                }
-                })
-
-        } catch (error) {
-            console.error('Error:', error);
-        }
+    const handleCheckboxChange = () => {
+        setStayLogged(s => !s);
     };
 
     return (
@@ -89,10 +38,18 @@ const Login = () => {
                         name={'password'}
                         onChange={(e) => setPassword(e.target.value)}
                     />
+                    <div className={"CheckBoxInputLogin"}>
+                        <Checkbox
+                            color="primary"
+                            checked={stayLogged}
+                            onChange={handleCheckboxChange}
+                        />
+                        <p onClick={handleCheckboxChange}>Remember me.</p>
+                    </div>
                     {ErrorMessage &&
                         <p className={"IncorrectLogin"}>{ErrorMessage}</p>
                     }
-                    <div className={"LoginButton"} onClick={handleSubmit}>
+                    <div className={"LoginButton"} onClick={(e) => handleLogin(e)}>
                         <p>Login</p>
                     </div>
                     <p className={"RegisterText"}>Need an Account ? <a
