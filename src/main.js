@@ -1,5 +1,8 @@
 const { app, BrowserWindow, screen, ipcMain } = require('electron');
-const { session } = require('electron')
+
+const Store = require('electron-store');
+const store = new Store();
+
 const userDataPath = app.getPath('userData');
 
 const createWindow = () => {
@@ -25,10 +28,6 @@ const createWindow = () => {
     },
   });
 
-  // and load the index.html of the app.
-  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
-  mainWindow.on('ready-to-show', mainWindow.show);
-
   mainWindow.webContents.on('did-fail-load', (event, errorCode, errorDescription) => {
     console.error(`Failed to load the web page: ${errorCode} ${errorDescription}`);
   });
@@ -48,6 +47,22 @@ const createWindow = () => {
       mainWindow.maximize();
     }
   });
+
+  ipcMain.on('save-credentials', (event, email, password) => {
+    store.set('email', email);
+    store.set('password', password);
+    console.log("Credentials stored", email, password)
+  });
+
+  ipcMain.on('get-credentials', (event) => {
+    const email = store.get('email');
+    const password = store.get('password');
+    event.reply('retrieve-credentials', email, password);
+  });
+
+  mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
+  mainWindow.on('ready-to-show', mainWindow.show);
+
   // Open the DevTools.
   mainWindow.webContents.openDevTools();
 };

@@ -7,8 +7,13 @@ import Checkbox from "@mui/material/Checkbox";
 const Login = () => {
 
     const navigate = useNavigate()
-    const { handleLogin, setPassword, stayLogged, setEmail, setStayLogged, ErrorMessage } = useAuth();
+    const { handleLogin, handleAutoLogin, savedMail, savedPassword, setPassword, stayLogged, setEmail, setStayLogged, ErrorMessage } = useAuth();
 
+    useEffect(() => {
+        if (savedMail && savedPassword) {
+            handleAutoLogin()
+        }
+    }, [savedMail, savedPassword]);
 
     const handleCheckboxChange = () => {
         setStayLogged(s => !s);

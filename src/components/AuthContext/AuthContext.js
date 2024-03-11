@@ -1,10 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+const { ipcRenderer } = window.require('electron');
 
 const AuthContext = createContext();
-import SecureLS from 'secure-ls';
-
-const secureLS = new SecureLS();
 
 export const AuthProvider = ({children}) => {
   const apiRoute = 'http://192.168.179.5:5000'
@@ -13,37 +11,18 @@ export const AuthProvider = ({children}) => {
   const [TokenCRSF, setCRSFToken] = useState(null);
   const navigate = useNavigate();
 
+  const [savedMail, setSavedMail] = useState("")
+  const [savedPassword, setSavedPassword] = useState("")
+
   const [username, setUsername] = useState('');
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
-  console.log(password, email, "éSAlut")
-  console.log(secureLS.get("Email"), secureLS.get('Password'))
 
   const [stayLogged, setStayLogged] = useState(false);
   const [conditions, setConditions] = useState(false);
 
   const [ErrorMessage, setErrorMessage] = useState(null);
 
-  useEffect(() => {
-    const loginIfStoredCredentials = async () => {
-      if (email && password && !(token) && !(TokenCRSF)) {
-        handleLogin();
-      }
-    };
-
-    loginIfStoredCredentials();
-  }, [email, password]);
-
-  useEffect(() => {
-    const storedEmail = secureLS.get('Email');
-    const storedPassword = secureLS.get('Password');
-
-    if (stayLogged && storedEmail && storedPassword) {
-      setEmail(storedEmail);
-      setPassword(storedPassword);
-    }
-  }, [stayLogged]);
 
   useEffect(() => {
     if (token && TokenCRSF) {
@@ -51,19 +30,24 @@ export const AuthProvider = ({children}) => {
     }
   }, [token, TokenCRSF, navigate]);
 
+  useEffect(() => {
+    const retrieveStoredCredentials = async () => {
+      ipcRenderer.send('get-credentials');
+      ipcRenderer.once('retrieve-credentials', (event, email, password) => {
+        setSavedMail(savedMail => (email || ""));
+        setSavedPassword(savedpassword => (password || ""));
+      });
+    };
+
+    retrieveStoredCredentials();
+  }, []);
+
 
   const isEmailValid = (email) => {
     const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
     return emailRegex.test(email);
   };
 
-  const setAuthToken = (newToken) => {
-    setToken(newToken);
-  };
-
-  const setNewCRSFToken = (newToken) => {
-    setCRSFToken(newToken);
-  };
 
   const handleRegister = async (e) => {
     e.preventDefault();
@@ -109,10 +93,9 @@ export const AuthProvider = ({children}) => {
 
       const data = await response.json()
           .then((data) => {
-            console.log(data, data.token);
             if (data.token && data.CSRFToken) {
-              setCRSFToken(data.CSRFToken);
-              setAuthToken(data.token);
+              setCRSFToken(c => data.CSRFToken);
+              setToken(t => data.token);
               navigate("/home");
             } else {
               setErrorMessage(data.message);
@@ -123,6 +106,36 @@ export const AuthProvider = ({children}) => {
       console.error('Error:', error);
     }
   };
+
+  const handleAutoLogin = async () => {
+    const formData = {
+      email: savedMail,
+      password: savedPassword,
+    };
+    try {
+      const response = await fetch(apiRoute + '/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
+
+      await response.json()
+          .then((data) => {
+            if (data.token && data.CSRFToken) {
+              setCRSFToken(c => data.CSRFToken);
+              setToken(t => data.token);
+              navigate("/home");
+            } else {
+              setErrorMessage(data.message);
+            }
+          })
+
+    } catch (error) {
+      console.error('Error:', error);
+    }
+  }
 
 
   const handleLogin = async (e) => {
@@ -136,10 +149,6 @@ export const AuthProvider = ({children}) => {
       return;
     }
     setErrorMessage("")
-
-    if (stayLogged) {
-      console.log("Vous avez choisi de vous connecter automatiquement à l'ouverture")
-    }
 
     const formData = {
       email: email,
@@ -155,15 +164,13 @@ export const AuthProvider = ({children}) => {
         body: JSON.stringify(formData),
       });
 
-      const data = await response.json()
+      await response.json()
           .then((data) => {
-            console.log(data, data.token);
             if (data.token && data.CSRFToken) {
-              setCRSFToken(data.CSRFToken);
-              setAuthToken(data.token);
-              if (stayLogged && token && TokenCRSF) {
-                secureLS.set("Email", email)
-                secureLS.set("Password", password)
+              setCRSFToken(c => data.CSRFToken);
+              setToken(t => data.token);
+              if (stayLogged) {
+                ipcRenderer.send('save-credentials', email, password);
                 console.log("Successfully stored email and passwords")
               }
               navigate("/home");
@@ -184,8 +191,11 @@ export const AuthProvider = ({children}) => {
             TokenCRSF,
             ErrorMessage,
             stayLogged,
+            handleAutoLogin,
             handleLogin,
             handleRegister,
+            savedMail,
+            savedPassword,
             setPassword,
             setEmail,
             setStayLogged,
