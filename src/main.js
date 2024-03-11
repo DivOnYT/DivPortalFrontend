@@ -57,6 +57,7 @@ const createWindow = () => {
   ipcMain.on('get-credentials', (event) => {
     const email = store.get('email');
     const password = store.get('password');
+    console.log("Email : ", email, " Password : ", password)
     event.reply('retrieve-credentials', email, password);
   });
 

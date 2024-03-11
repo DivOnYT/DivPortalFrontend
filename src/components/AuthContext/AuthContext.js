@@ -108,34 +108,39 @@ export const AuthProvider = ({children}) => {
   };
 
   const handleAutoLogin = async () => {
-    const formData = {
-      email: savedMail,
-      password: savedPassword,
-    };
-    try {
-      const response = await fetch(apiRoute + '/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(formData),
-      });
+    if (savedMail && savedPassword) {
+      const formData = {
+        email: savedMail,
+        password: savedPassword,
+      };
+      try {
+        const response = await fetch(apiRoute + '/login', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(formData),
+        });
 
-      await response.json()
-          .then((data) => {
-            if (data.token && data.CSRFToken) {
-              setCRSFToken(c => data.CSRFToken);
-              setToken(t => data.token);
-              navigate("/home");
-            } else {
-              setErrorMessage(data.message);
-            }
-          })
+        await response.json()
+            .then((data) => {
+              if (data.token && data.CSRFToken) {
+                setCRSFToken(c => data.CSRFToken);
+                setToken(t => data.token);
+                navigate("/home");
+              } else {
+                setErrorMessage(data.message);
 
-    } catch (error) {
-      console.error('Error:', error);
+                ipcRenderer.send('save-credentials', "", "");
+                console.log("Removed password because not found");
+              }
+            })
+
+      } catch (error) {
+        console.error('Error:', error);
+      }
     }
-  }
+  };
 
 
   const handleLogin = async (e) => {
