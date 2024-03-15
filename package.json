@@ -43,6 +43,8 @@
     "@emotion/react": "^11.11.4",
     "@emotion/styled": "^11.11.0",
     "@mui/material": "^5.15.11",
+    "@stripe/react-stripe-js": "^2.6.2",
+    "@stripe/stripe-js": "^3.0.10",
     "bootstrap": "^5.3.3",
     "electron-squirrel-startup": "^1.0.0",
     "electron-store": "^8.2.0",
