@@ -32,7 +32,6 @@ const Home = () => {
     })
 
     const handleShowHideDiv = () => {
-        console.log("show-hide")
         setIsShowed(i => !i)
     }
 
@@ -65,7 +64,7 @@ const Home = () => {
                             borderBottomRightRadius: 40,
                             borderBottomLeftRadius: 40,
                             zIndex: 1,
-                            y: isShowed ? 0 : "-95%"
+                            y: isShowed ? 0 : "-95%",
                         }} initial={{scale: 0}}>
                             <div className={"JustifyContentElements"}>
                                 <h1 className={"UsernameElement"}>{username} - Logged</h1>
@@ -88,7 +87,8 @@ const Home = () => {
                                     <h1 className={"BanalisedText"}>Sign out</h1>
                                 </div>
                                 <div className={"HideShowDiv"} onClick={handleShowHideDiv}>
-                                    <Image style={{float: "left"}} src={isShowed ? TopArrow : DownArrow} alt={"Show and Hide The BarDiv"} width={20} height={22}/>
+                                    <Image style={{float: "left"}} src={isShowed ? TopArrow : DownArrow}
+                                           alt={"Show and Hide The BarDiv"} width={20} height={22}/>
                                     <h1 className={"BanalisedText"}>{isShowed ? "Hide" : "Show"}</h1>
                                 </div>
 
@@ -98,9 +98,9 @@ const Home = () => {
 
 
                     </div>
-                    <div className={"RightCategory"}>
+                    <motion.div className={"RightCategory"} animate={{marginLeft: isShowed ?  "clamp(50px, 5%, 350px)" : "clamp(0px, 0%, 350px)"}} initial={{marginLeft: "clamp(50px, 5%, 350px)" }} exit={{marginLeft:"clamp(100px, 15%, 350px)"}}>
                         <h1>Salut</h1>
-                    </div>
+                    </motion.div>
 
                 </div>
             }
