@@ -9,6 +9,7 @@ import {Image} from "react-bootstrap";
 
 import Logout from "../../../assets/logout.png"
 import TopArrow from "../../../assets/top-arrow.png"
+import DownArrow from "../../../assets/bottom-arrow.png"
 
 const Home = () => {
 
@@ -32,6 +33,7 @@ const Home = () => {
 
     const handleShowHideDiv = () => {
         console.log("show-hide")
+        setIsShowed(i => !i)
     }
 
     const handleSignOut = () => {
@@ -62,7 +64,8 @@ const Home = () => {
                             borderTopRightRadius: 0,
                             borderBottomRightRadius: 40,
                             borderBottomLeftRadius: 40,
-                            zIndex: 1
+                            zIndex: 1,
+                            y: isShowed ? 0 : "-95%"
                         }} initial={{scale: 0}}>
                             <div className={"JustifyContentElements"}>
                                 <h1 className={"UsernameElement"}>{username} - Logged</h1>
@@ -85,8 +88,8 @@ const Home = () => {
                                     <h1 className={"BanalisedText"}>Sign out</h1>
                                 </div>
                                 <div className={"HideShowDiv"} onClick={handleShowHideDiv}>
-                                    <Image style={{float: "left"}} src={TopArrow} alt={"Show and Hide The BarDiv"} width={20} height={22}/>
-                                    <h1 className={"BanalisedText"}>Hide</h1>
+                                    <Image style={{float: "left"}} src={isShowed ? TopArrow : DownArrow} alt={"Show and Hide The BarDiv"} width={20} height={22}/>
+                                    <h1 className={"BanalisedText"}>{isShowed ? "Hide" : "Show"}</h1>
                                 </div>
 
 
