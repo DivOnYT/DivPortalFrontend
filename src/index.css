@@ -1,3 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto&display=swap');
+
+:root {
+  --main-color: #1b213d;
+  --secondary-color: #1e1f22;
+  --third-color: #393d48;
+  --fourth-color: #939AA3;
+  --white: #FFF;
+  --weight-medium: medium;
+  --weight-bold: bold;
+  --weight-semibold: 600;
+  --weight-regular: 400;
+  --font-family: "Roboto", sans-serif;
+}
+
 body {
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica,
   Arial, sans-serif;
@@ -7,6 +22,7 @@ body {
   user-select: none;
   font-family: "Inter Semi Bold";
 }
+
 
 .NavBarMainDiv {
   -webkit-app-region: drag;
@@ -24,11 +40,14 @@ body {
   -moz-user-select: none;
   -ms-user-select: none;
   user-select: none;
+  position: relative;
+  z-index: 2;
 }
 
 .MainDiv {
   width: 100vw;
   height: 100vh;
+  z-index: 1;
 
 }
 

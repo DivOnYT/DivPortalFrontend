@@ -8,7 +8,7 @@ module.exports = [
   },
   {
     test: /[/\\]node_modules[/\\].+\.(m?js|node)$/,
-    parser: { amd: false },
+    parser: {amd: false},
     use: {
       loader: '@vercel/webpack-asset-relocator-loader',
       options: {
@@ -31,6 +31,10 @@ module.exports = [
     use: {
       loader: 'file-loader',
     }
+  },
+  {
+    test: /\.svg$/,
+    use: ['svg-loader']
   }
 
   // Put your webpack loader rules in this array.  This is where you would put

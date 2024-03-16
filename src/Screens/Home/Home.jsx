@@ -3,19 +3,40 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
 import { DotLoader, PulseLoader } from 'react-spinners';
 
+import {motion} from "framer-motion";
 import "./Home.css"
+import {Image} from "react-bootstrap";
+
+import Logout from "../../../assets/logout.png"
+import TopArrow from "../../../assets/top-arrow.png"
 
 const Home = () => {
 
     const navigate = useNavigate();
     const { TokenCRSF, token } = useAuth();
+    const [isShowed, setIsShowed] = useState(true);
     const [isLoading, setIsLoading] = useState(true);
+    const [username, setUsername] = useState("Côme")
 
     /*useEffect(() => {
         if (!token && !TokenCRSF) {
             navigate('/');
         }
     }, [token, TokenCRSF, navigate]);*/
+
+    useEffect(() => {
+        if (isLoading) {
+            setIsLoading(i => false)
+        }
+    })
+
+    const handleShowHideDiv = () => {
+        console.log("show-hide")
+    }
+
+    const handleSignOut = () => {
+        console.log("Logged Out")
+    }
 
     return (
         <div className={"HomeDiv"}>
@@ -29,7 +50,55 @@ const Home = () => {
                         <PulseLoader style={{verticalAlign: 'middle', marginBottom: '-25px'}} color={'#FFF'}
                                      size={10}/>
                     </div>
-                    <button onClick={() => navigate("/")}>Salut</button>
+                </div>
+            }
+            {!isLoading &&
+                <div className={"HomePage"}>
+                    <div className={"LeftCategory"}>
+
+                        <motion.div className={"ActionsDiv"} animate={{
+                            scale: 1,
+                            borderTopLeftRadius: 0,
+                            borderTopRightRadius: 0,
+                            borderBottomRightRadius: 40,
+                            borderBottomLeftRadius: 40,
+                            zIndex: 1
+                        }} initial={{scale: 0}}>
+                            <div className={"JustifyContentElements"}>
+                                <h1 className={"UsernameElement"}>{username} - Logged</h1>
+                                <div className={"LeftCategoryElements"}>
+
+                                    <div className={"CategoryDivElements"}>
+                                        <div>
+                                            <h1 className={"RecommendationElement"}>Recommendations</h1>
+                                        </div>
+
+                                        <h1 className={"CategoryElement"}>Jeux</h1>
+                                        <div className="horizontal-spacer"></div>
+                                        <h1 className={"CategoryElement"}>Programmes</h1>
+                                        <div className="horizontal-spacer"></div>
+                                    </div>
+                                </div>
+
+                                <div className={"SignOutDiv"} onClick={handleSignOut}>
+                                    <Image src={Logout} alt={"Logout Button"} width={20} height={22}/>
+                                    <h1 className={"BanalisedText"}>Sign out</h1>
+                                </div>
+                                <div className={"HideShowDiv"} onClick={handleShowHideDiv}>
+                                    <Image style={{float: "left"}} src={TopArrow} alt={"Show and Hide The BarDiv"} width={20} height={22}/>
+                                    <h1 className={"BanalisedText"}>Hide</h1>
+                                </div>
+
+
+                            </div>
+                        </motion.div>
+
+
+                    </div>
+                    <div className={"RightCategory"}>
+                        <h1>Salut</h1>
+                    </div>
+
                 </div>
             }
         </div>
