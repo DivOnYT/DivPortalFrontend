@@ -42,7 +42,7 @@
 }
 
 .HomeDiv .HomePage .LeftCategory {
-    width: clamp(250px, 15%, 350px);
+    width: clamp(300px, 15%, 350px);
     height: 100%;
     background: inherit;
     display: flex;
@@ -141,4 +141,6 @@
 
 .HomeDiv .HomePage .RightCategory {
     position: relative;
+    width: 100%;
+    height: 100%;
 }

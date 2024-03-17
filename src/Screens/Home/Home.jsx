@@ -2,6 +2,7 @@ import React, {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
 import { DotLoader, PulseLoader } from 'react-spinners';
+import { Scrollbar } from 'react-scrollbars-custom';
 
 import {motion} from "framer-motion";
 import "./Home.css"
@@ -98,14 +99,67 @@ const Home = () => {
 
 
                     </div>
-                    <motion.div className={"RightCategory"} animate={{marginLeft: isShowed ?  "clamp(50px, 5%, 350px)" : "clamp(0px, 0%, 350px)"}} initial={{marginLeft: "clamp(50px, 5%, 350px)" }} exit={{marginLeft:"clamp(100px, 15%, 350px)"}}>
-                        <h1>Salut</h1>
+                    <motion.div className={"RightCategory"}
+                                initial={{marginLeft: "clamp(50px, 1%, 350px)"}}
+                        /*animate={{marginLeft: isShowed ? "clamp(50px, 2%, 350px)" : "clamp(0px, 0%, 350px)"}}
+
+                        exit={{marginLeft: "clamp(100px, 15%, 350px)"}}>*/>
+                        <Scrollbar
+                            style={{position: "relative", width: "100%", height: "clamp(96%, 96%, 98%)"}}
+                            trackYProps={{style: {backgroundColor: "var(--third-color)"}}}
+                            thumbYProps={{style: {backgroundColor: "var(--main-color)", opacity: "0.5"}}}
+                        >
+
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+                            <h1>Slakdapo</h1>
+
+
+                        </Scrollbar>
+
                     </motion.div>
 
                 </div>
             }
         </div>
     );
+
 }
 
 export default Home;

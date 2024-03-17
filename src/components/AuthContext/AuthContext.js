@@ -6,7 +6,7 @@ const { ipcRenderer } = window.require('electron');
 const AuthContext = createContext();
 
 export const AuthProvider = ({children}) => {
-  const apiRoute = 'http://192.168.179.5:5000'
+  const apiRoute = 'http://127.0.0.1:5000'
 
   const [token, setToken] = useState(null);
   const [TokenCRSF, setCRSFToken] = useState(null);
