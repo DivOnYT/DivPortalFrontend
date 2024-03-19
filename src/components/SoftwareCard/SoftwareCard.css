@@ -1,0 +1,8 @@
+.SoftwareCard {
+    display: flex;
+    flex-direction: column;
+    background: var(--third-color);
+    width: clamp(230px, 100%, 260px);
+    height: clamp(270px, 100%, 300px);
+    border-radius: 10px;
+}

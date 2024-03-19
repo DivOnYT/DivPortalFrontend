@@ -1,0 +1,10 @@
+.SoftwareSection {
+    display: flex;
+    flex-direction: column;
+}
+
+.SoftwareSection .SoftwareCards {
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+}

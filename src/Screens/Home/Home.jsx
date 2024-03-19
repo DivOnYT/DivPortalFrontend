@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
 import { DotLoader, PulseLoader } from 'react-spinners';
 import { Scrollbar } from 'react-scrollbars-custom';
+import SoftwareSection from "../../components/SoftwareSection/SoftwareSection.jsx";
 
 import {motion} from "framer-motion";
 import "./Home.css"
@@ -19,6 +20,46 @@ const Home = () => {
     const [isShowed, setIsShowed] = useState(true);
     const [isLoading, setIsLoading] = useState(true);
     const [username, setUsername] = useState("Côme")
+
+
+    const data = [
+        {
+            id: 0,
+            name: "Tendance",
+            softwares: [
+                {
+                    id: 0,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 1,
+                    Game: "CS:GO",
+                    Price: 10,
+                    dataImg: "Dataimg"
+                }
+            ]
+        },
+        {
+            id: 1,
+            name: "Jeux intéréssants",
+            softwares: [
+                {
+                    id: 0,
+                    Game: "Fortnite",
+                    Price: 25,
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 1,
+                    Game: "Valorant",
+                    Price: 10,
+                    dataImg: "Dataimg"
+                }
+            ]
+        }
+    ];
 
     /*useEffect(() => {
         if (!token && !TokenCRSF) {
@@ -105,51 +146,21 @@ const Home = () => {
 
                         exit={{marginLeft: "clamp(100px, 15%, 350px)"}}>*/>
                         <Scrollbar
-                            style={{position: "relative", width: "100%", height: "clamp(96%, 96%, 98%)"}}
+                            style={{
+                                position: "relative",
+                                width: "100%",
+                                height: "clamp(96%, 96%, 98%)",
+                                display: "flex",
+                                gap: 60
+                            }}
                             trackYProps={{style: {backgroundColor: "var(--third-color)"}}}
                             thumbYProps={{style: {backgroundColor: "var(--main-color)", opacity: "0.5"}}}
                         >
-
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1><h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-                            <h1>Slakdapo</h1>
-
+                            <div className={"SoftwareSectionDiv"}>
+                                {data.map(category => (
+                                    <SoftwareSection key={category.id} data={category}/>
+                                ))}
+                            </div>
 
                         </Scrollbar>
 
