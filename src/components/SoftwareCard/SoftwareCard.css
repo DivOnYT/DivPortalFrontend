@@ -2,7 +2,82 @@
     display: flex;
     flex-direction: column;
     background: var(--third-color);
-    width: clamp(230px, 100%, 260px);
-    height: clamp(270px, 100%, 300px);
+    width: clamp(230px, 100%, 400px);
+    height: clamp(270px, 100%, 280px);
     border-radius: 10px;
+    padding: 15px;
+    box-sizing: border-box;
+
+
+}
+
+.SoftwareCard .ImageDescription {
+    width: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.SoftwareCard .SoftwareTitlePrice {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.SoftwareCard .SoftwareTitlePrice .SoftwareTitle {
+    font-family: var(--font-family);
+    color: var(--white);
+    font-weight: var(--weight-semibold);
+    font-size: 22px;
+    margin-bottom: 0;
+    display: inline-block;
+
+}
+.SoftwareCard .SoftwareTitlePrice .SoftwarePrice {
+    font-family: var(--font-family);
+    color: var(--white);
+    font-weight: var(--weight-semibold);
+    font-size: 22px;
+    padding-right: 10px;
+    display: contents;
+}
+
+.SoftwareCard .SoftwareCategoryStars {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+
+}
+
+.SoftwareCard .SoftwareCategoryStars .SoftwareCategory {
+    font-family: var(--font-family);
+    color: var(--white);
+    font-weight: var(--weight-regular);
+    font-size: 16px;
+    margin-top: 15px;
+}
+
+.SoftwareCard .SoftwareGetButton {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.SoftwareCard .SoftwareGetButton button {
+    padding: 10px 20px; /* Ajustement du rembourrage */
+    background-color: var(--primary-color); /* Couleur de fond */
+    color: var(--white); /* Couleur du texte */
+    border: none; /* Supprimer la bordure */
+    border-radius: 5px; /* Ajouter des coins arrondis */
+    cursor: pointer; /* Curseur de pointeur au survol */
+    font-family: var(--font-family);
+    font-size: 16px;
+    font-weight: var(--weight-semibold);
+    transition: background-color 0.3s ease; /* Ajouter une transition douce */
+}
+
+.SoftwareCard .SoftwareGetButton button:hover {
+    background-color: var(--primary-color-light); /* Couleur de fond au survol */
 }

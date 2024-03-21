@@ -31,12 +31,14 @@ const Home = () => {
                     id: 0,
                     Game: "TheLastTeddy",
                     Price: 25,
+                    category: "Game",
                     dataImg: "Dataimg"
                 },
                 {
                     id: 1,
                     Game: "CS:GO",
                     Price: 10,
+                    category: "Game",
                     dataImg: "Dataimg"
                 }
             ]
@@ -49,12 +51,14 @@ const Home = () => {
                     id: 0,
                     Game: "Fortnite",
                     Price: 25,
+                    category: "Game",
                     dataImg: "Dataimg"
                 },
                 {
                     id: 1,
                     Game: "Valorant",
                     Price: 10,
+                    category: "Game",
                     dataImg: "Dataimg"
                 }
             ]

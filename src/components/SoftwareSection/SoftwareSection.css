@@ -1,10 +1,21 @@
 .SoftwareSection {
     display: flex;
     flex-direction: column;
+    box-sizing: border-box;
 }
 
 .SoftwareSection .SoftwareCards {
     display: flex;
     flex-direction: row;
     gap: 30px;
+    flex-wrap: wrap;
+}
+
+.SoftwareSection .SoftwareSectionTitle {
+    font-family: var(--font-family);
+    color: var(--white);
+    font-weight: var(--weight-semibold);
+    font-size: 24px;
+    padding-left: 20px;
+
 }

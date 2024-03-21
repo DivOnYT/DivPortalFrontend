@@ -8,7 +8,7 @@ const SoftwareSection = ({ data }) => {
 
     return (
         <div className={"SoftwareSection"}>
-            <h2>{name}</h2>
+            <h2 className={"SoftwareSectionTitle"}>{name}</h2>
             <div className={"SoftwareCards"}>
                 {softwares && softwares.map((software, index) => (
                     <SoftwareCard key={index} software={software}/>
