@@ -65,19 +65,19 @@
     margin-top: 10px;
 }
 
-.SoftwareCard .SoftwareGetButton button {
-    padding: 10px 20px; /* Ajustement du rembourrage */
-    background-color: var(--primary-color); /* Couleur de fond */
-    color: var(--white); /* Couleur du texte */
-    border: none; /* Supprimer la bordure */
-    border-radius: 5px; /* Ajouter des coins arrondis */
-    cursor: pointer; /* Curseur de pointeur au survol */
-    font-family: var(--font-family);
-    font-size: 16px;
-    font-weight: var(--weight-semibold);
-    transition: background-color 0.3s ease; /* Ajouter une transition douce */
+.SoftwareCard .SoftwareGetButton {
+    background-color: var(--main-color);
+    border-radius: 10px;
 }
 
-.SoftwareCard .SoftwareGetButton button:hover {
-    background-color: var(--primary-color-light); /* Couleur de fond au survol */
+.SoftwareCard .SoftwareGetButton p {
+    font-family: var(--font-family);
+    font-weight: var(--weight-semibold);
+    font-size: 15px;
+    color: var(--white);
+}
+
+.SoftwareCard .SoftwareGetButton:hover {
+    cursor: pointer;
+    background-color: "#1b213d";
 }

@@ -27,7 +27,7 @@ const SoftwareCard = ({ software }) => {
                 </div>
             </div>
             <div className={"SoftwareGetButton"}>
-                <p>Button</p>
+                <p>GET</p>
             </div>
         </div>
     );

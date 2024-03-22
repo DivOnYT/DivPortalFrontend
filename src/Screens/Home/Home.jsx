@@ -40,6 +40,55 @@ const Home = () => {
                     Price: 10,
                     category: "Game",
                     dataImg: "Dataimg"
+                },
+                {
+                    id: 2,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 3,
+                    Game: "CS:GO",
+                    Price: 10,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 4,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 5,
+                    Game: "CS:GO",
+                    Price: 10,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 6,
+                    Game: "CS:GO",
+                    Price: 10,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 7,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 8,
+                    Game: "CS:GO",
+                    Price: 10,
+                    category: "Game",
+                    dataImg: "Dataimg"
                 }
             ]
         },
