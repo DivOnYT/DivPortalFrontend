@@ -7,7 +7,6 @@ import ImageCSGO from "../../../assets/csgo.png"
 
 
 const SoftwareCard = ({ software }) => {
-    console.log(software)
 
     const stars = Array.from({length: 3}, (_, index) => (
         <Image key={index} src={Star} alt="Star" width={30} height={30}/>

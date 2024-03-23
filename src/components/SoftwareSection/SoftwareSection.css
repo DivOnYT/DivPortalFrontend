@@ -5,15 +5,22 @@
 }
 
 .SoftwareSection .container {
-    overflow-x: scroll;
-    scroll-behavior: smooth;
+    overflow-x: auto;
+    overflow-y: hidden;
+    white-space: nowrap;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.SoftwareSection .container::-webkit-scrollbar {
+    display: none;
 }
 
 .SoftwareSection .container .SoftwareCards {
     display: flex;
     flex-direction: row;
     gap: 30px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
 }
 
 .SoftwareSection .SoftwareSectionTitle {
@@ -22,5 +29,4 @@
     font-weight: var(--weight-semibold);
     font-size: 24px;
     padding-left: 20px;
-
 }
