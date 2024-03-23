@@ -30,3 +30,24 @@
     font-size: 24px;
     padding-left: 20px;
 }
+
+.ScrollRightFrame {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 25px;
+    right: 10px;
+    top: 30%;
+}
+
+.ScrollLeftFrame {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    left: 10px;
+    top: 30%;
+
+}

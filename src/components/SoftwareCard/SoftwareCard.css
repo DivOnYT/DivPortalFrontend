@@ -16,6 +16,7 @@
     width: 100%;
     object-fit: cover;
     border-radius: 10px;
+    pointer-events: none;
 }
 
 .SoftwareCard .SoftwareTitlePrice {
@@ -48,7 +49,7 @@
     flex-direction: row;
     justify-content: space-between;
     align-items: center;
-
+    pointer-events: none;
 }
 
 .SoftwareCard .SoftwareCategoryStars .SoftwareCategory {

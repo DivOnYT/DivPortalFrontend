@@ -1,7 +1,7 @@
 import React, { useRef, useState, useEffect } from 'react';
 import "./SoftwareSection.css";
 import SoftwareCard from "../SoftwareCard/SoftwareCard.jsx";
-import {useScroll} from "framer-motion";
+import { BsChevronRight, BsChevronLeft  } from "react-icons/bs";
 
 const SoftwareSection = ({ data }) => {
     const { name, softwares } = data;
@@ -9,17 +9,16 @@ const SoftwareSection = ({ data }) => {
     const [scrollPosition, setScrollPosition] = useState(0);
     const [showScrollRightButton, setShowScrollRightButton] = useState(false);
     const [showScrollLeftButton, setShowScrollLeftButton] = useState(false);
-    const softwareCardWidth = 370; // Largeur d'une SoftwareCard
+    const softwareCardWidth = 370;
+    
 
     useEffect(() => {
         if (containerRef.current) {
-            console.log((containerRef.current.scrollWidth-containerRef.current.clientWidth))
             if (scrollPosition != (containerRef.current.scrollWidth-containerRef.current.clientWidth)){
                 setShowScrollRightButton(scroll => true);
 
             }
-            console.log(scrollPosition, containerRef.current.clientWidth)
-            if (scrollPosition == containerRef.current.clientWidth) {
+            if (scrollPosition == containerRef.current.scrollWidth- containerRef.current.clientWidth) {
                 setShowScrollRightButton(scroll => false);
             }
             if (scrollPosition !== 0) {
@@ -40,25 +39,27 @@ const SoftwareSection = ({ data }) => {
     }, [scrollPosition]);
 
     const scrollRight = () => {
-
+        const new_scroll = scrollPosition + softwareCardWidth
         containerRef.current.scrollTo({
-            left: scrollPosition + softwareCardWidth,
+            left: new_scroll,
             behavior: 'smooth'
         });
-        if (scrollPosition + softwareCardWidth < containerRef.current.clientWidth) {
-            setScrollPosition(prevScroll => prevScroll + softwareCardWidth);
+
+        if (scrollPosition + softwareCardWidth < containerRef.current.scrollWidth- containerRef.current.clientWidth) {
+            setScrollPosition(prevScroll => new_scroll);
         } else {
-            setScrollPosition(prevScroll => containerRef.current.clientWidth);
+            setScrollPosition(prevScroll => containerRef.current.scrollWidth- containerRef.current.clientWidth);
         }
     };
-    const scrollLeft = () => {
 
+    const scrollLeft = () => {
+        const new_scroll = scrollPosition - softwareCardWidth
         containerRef.current.scrollTo({
-            left: scrollPosition - softwareCardWidth,
+            left: new_scroll,
             behavior: 'smooth'
         });
         if (scrollPosition - softwareCardWidth > 0) {
-            setScrollPosition(prevScroll => prevScroll - softwareCardWidth);
+            setScrollPosition(prevScroll => new_scroll);
         } else {
             setScrollPosition(prevScroll => 0);
         }
@@ -72,14 +73,20 @@ const SoftwareSection = ({ data }) => {
                     {softwares && softwares.map((software, index) => (
                         <SoftwareCard key={software.id} software={software}/>
                     ))}
+                    {showScrollRightButton &&
+                        <div onClick={scrollRight} className={"ScrollRightFrame"}>
+                            <BsChevronRight size={40} color={"var(--white)"}/>
+                        </div>
+                    }
+                    {showScrollLeftButton &&
+                        <div onClick={scrollLeft} className={"ScrollLeftFrame"}>
+                            <BsChevronLeft size={40} color={"var(--white)"}/>
+                        </div>
+
+                    }
                 </div>
             </div>
-            {showScrollRightButton &&
-                <button onClick={scrollRight}> > </button>
-            }
-            {showScrollLeftButton &&
-                <button onClick={scrollLeft}> gauche</button>
-            }
+
         </div>
     );
 };
