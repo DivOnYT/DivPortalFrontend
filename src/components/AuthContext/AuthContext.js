@@ -29,7 +29,24 @@ export const AuthProvider = ({children}) => {
     if (token && TokenCRSF) {
       navigate('/home');
     }
+
   }, [token, TokenCRSF, navigate]);
+
+  useEffect(() => {
+        if (!password && !email) {
+          setToken(t => null)
+          setCRSFToken(c => null)
+          setErrorMessage(e => null)
+          setConditions(c => false)
+          setStayLogged(s => false)
+          setUsername(u => "")
+          setSavedMail(s => "")
+          setSavedPassword(s => "")
+          navigate("/")
+        }
+
+  }, [password, email])
+
 
   useEffect(() => {
     const retrieveStoredCredentials = async () => {

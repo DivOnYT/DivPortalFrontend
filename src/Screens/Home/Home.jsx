@@ -9,6 +9,8 @@ import {motion} from "framer-motion";
 import "./Home.css"
 import {Image} from "react-bootstrap";
 
+const { ipcRenderer } = window.require('electron')
+
 import Logout from "../../../assets/logout.png"
 import TopArrow from "../../../assets/top-arrow.png"
 import DownArrow from "../../../assets/bottom-arrow.png"
@@ -20,6 +22,8 @@ const Home = () => {
     const [isShowed, setIsShowed] = useState(true);
     const [isLoading, setIsLoading] = useState(true);
     const [username, setUsername] = useState("Côme")
+
+    const { setEmail, setPassword, password, email } = useAuth()
 
 
     const data = [
@@ -114,12 +118,6 @@ const Home = () => {
         }
     ];
 
-    /*useEffect(() => {
-        if (!token && !TokenCRSF) {
-            navigate('/');
-        }
-    }, [token, TokenCRSF, navigate]);*/
-
     useEffect(() => {
         if (isLoading) {
             setIsLoading(i => false)
@@ -131,7 +129,10 @@ const Home = () => {
     }
 
     const handleSignOut = () => {
-        console.log("Logged Out")
+        ipcRenderer.send("reset-credentials")
+        setEmail(e => "")
+        setPassword(p => "")
+        console.log("Email supprimé")
     }
 
     return (

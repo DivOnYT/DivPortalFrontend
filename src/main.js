@@ -61,6 +61,12 @@ const createWindow = () => {
     event.reply('retrieve-credentials', email, password);
   });
 
+  ipcMain.on('reset-credentials', () => {
+    store.delete('email');
+    store.delete('password');
+    console.log("Credentials reset");
+});
+
   mainWindow.loadURL(MAIN_WINDOW_WEBPACK_ENTRY);
   mainWindow.on('ready-to-show', mainWindow.show);
 

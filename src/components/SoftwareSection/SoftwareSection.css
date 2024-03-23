@@ -10,6 +10,8 @@
     white-space: nowrap;
     scrollbar-width: none;
     -ms-overflow-style: none;
+    border-radius: 10px;
+
 }
 
 .SoftwareSection .container::-webkit-scrollbar {
