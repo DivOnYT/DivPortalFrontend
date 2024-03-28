@@ -33,19 +33,23 @@ export const AuthProvider = ({children}) => {
   }, [token, TokenCRSF, navigate]);
 
   useEffect(() => {
-        if (!password && !email) {
-          setToken(t => null)
-          setCRSFToken(c => null)
-          setErrorMessage(e => null)
-          setConditions(c => false)
-          setStayLogged(s => false)
-          setUsername(u => "")
-          setSavedMail(s => "")
-          setSavedPassword(s => "")
-          navigate("/")
-        }
+    console.log(password, email);
 
-  }, [password, email])
+
+    if (password == "" && email == "") {
+      console.log("Supprimé")
+      setToken(t => null)
+      setCRSFToken(c => null)
+      setErrorMessage(e => null)
+      setConditions(c => false)
+      setStayLogged(s => false)
+      setUsername(u => "")
+      setSavedMail(s => "")
+      setSavedPassword(s => "")
+      navigate("/")
+    }
+
+  }, [password, email]);
 
 
   useEffect(() => {

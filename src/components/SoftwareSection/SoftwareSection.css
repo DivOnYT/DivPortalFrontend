@@ -2,6 +2,7 @@
     display: flex;
     flex-direction: column;
     box-sizing: border-box;
+    position: relative;
 }
 
 .SoftwareSection .container {
@@ -40,7 +41,7 @@
     justify-content: center;
     border-radius: 25px;
     right: 10px;
-    top: 30%;
+    top: 50%;
 }
 
 .ScrollLeftFrame {
@@ -48,8 +49,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-
     left: 10px;
-    top: 30%;
+    top: 50%;
 
 }

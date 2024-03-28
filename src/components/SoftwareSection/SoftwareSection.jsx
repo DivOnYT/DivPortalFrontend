@@ -18,13 +18,14 @@ const SoftwareSection = ({ data }) => {
                 setShowScrollRightButton(scroll => true);
 
             }
-            if (scrollPosition == containerRef.current.scrollWidth- containerRef.current.clientWidth) {
+            if (scrollPosition == (containerRef.current.scrollWidth- containerRef.current.clientWidth)) {
                 setShowScrollRightButton(scroll => false);
             }
             if (scrollPosition !== 0) {
                 setShowScrollLeftButton(scroll => true);
-            } else {
+            } else if (scrollPosition === 0) {
                 setShowScrollLeftButton(scroll => false);
+                console.log(scrollPosition)
             }
         }
     }, [scrollPosition, containerRef.current, softwareCardWidth]);
@@ -69,22 +70,26 @@ const SoftwareSection = ({ data }) => {
         <div className={"SoftwareSection"}>
             <h2 className={"SoftwareSectionTitle"}>{name}</h2>
             <div className={"container"} ref={containerRef}>
+
                 <div className={"SoftwareCards"}>
+
                     {softwares && softwares.map((software, index) => (
                         <SoftwareCard key={software.id} software={software}/>
                     ))}
-                    {showScrollRightButton &&
-                        <div onClick={scrollRight} className={"ScrollRightFrame"}>
-                            <BsChevronRight size={40} color={"var(--white)"}/>
-                        </div>
-                    }
                     {showScrollLeftButton &&
                         <div onClick={scrollLeft} className={"ScrollLeftFrame"}>
                             <BsChevronLeft size={40} color={"var(--white)"}/>
                         </div>
 
                     }
+
+                    {showScrollRightButton &&
+                        <div onClick={scrollRight} className={"ScrollRightFrame"}>
+                            <BsChevronRight size={40} color={"var(--white)"}/>
+                        </div>
+                    }
                 </div>
+
             </div>
 
         </div>

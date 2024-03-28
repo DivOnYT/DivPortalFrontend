@@ -102,18 +102,46 @@ const Home = () => {
             softwares: [
                 {
                     id: 0,
-                    Game: "Fortnite",
+                    Game: "TheLastTeddy",
                     Price: 25,
                     category: "Game",
                     dataImg: "Dataimg"
                 },
                 {
                     id: 1,
-                    Game: "Valorant",
+                    Game: "CS:GO",
                     Price: 10,
                     category: "Game",
                     dataImg: "Dataimg"
-                }
+                },
+                {
+                    id: 2,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 3,
+                    Game: "CS:GO",
+                    Price: 10,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 4,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
+                {
+                    id: 5,
+                    Game: "TheLastTeddy",
+                    Price: 25,
+                    category: "Game",
+                    dataImg: "Dataimg"
+                },
             ]
         }
     ];
