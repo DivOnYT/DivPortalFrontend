@@ -6,7 +6,7 @@
     min-height: 400px;
     max-width: clamp(230px, 100%, 400px);
     height: clamp(270px, 100%, 280px);
-    border-radius: 10px;
+    border-radius: var(--border-radius);
     padding: 15px;
     box-sizing: border-box;
 }
@@ -15,7 +15,7 @@
 .SoftwareCard .ImageDescription {
     width: 100%;
     object-fit: cover;
-    border-radius: 10px;
+    border-radius: var(--border-radius);
     pointer-events: none;
 }
 
@@ -69,7 +69,7 @@
 
 .SoftwareCard .SoftwareGetButton {
     background-color: var(--main-color);
-    border-radius: 10px;
+    border-radius: var(--border-radius);
 }
 
 .SoftwareCard .SoftwareGetButton p {

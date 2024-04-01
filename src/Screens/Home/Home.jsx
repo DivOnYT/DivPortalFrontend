@@ -5,6 +5,8 @@ import { DotLoader, PulseLoader } from 'react-spinners';
 import { Scrollbar } from 'react-scrollbars-custom';
 import SoftwareSection from "../../components/SoftwareSection/SoftwareSection.jsx";
 
+import SoftwarePage from "../../components/SoftwarePage/SoftwarePage.jsx";
+
 import {motion} from "framer-motion";
 import "./Home.css"
 import {Image} from "react-bootstrap";
@@ -22,6 +24,8 @@ const Home = () => {
     const [isShowed, setIsShowed] = useState(true);
     const [isLoading, setIsLoading] = useState(true);
     const [username, setUsername] = useState("Côme")
+
+    const [homePageContent, setHomePageContent] = useState("test")
 
     const { setEmail, setPassword, password, email } = useAuth()
 
@@ -145,6 +149,12 @@ const Home = () => {
             ]
         }
     ];
+    console.log(homePageContent)
+
+    const handleHomePageContentUpdate = (content) => {
+        setHomePageContent(h => content);
+        console.log(homePageContent)
+    };
 
     useEffect(() => {
         if (isLoading) {
@@ -238,11 +248,26 @@ const Home = () => {
                             trackYProps={{style: {backgroundColor: "var(--third-color)"}}}
                             thumbYProps={{style: {backgroundColor: "var(--main-color)", opacity: "0.5"}}}
                         >
-                            <div className={"SoftwareSectionDiv"}>
-                                {data.map(category => (
-                                    <SoftwareSection key={category.id} data={category}/>
-                                ))}
-                            </div>
+
+                            {homePageContent === null ? (
+                                <div className={"SoftwareSectionDiv"}>
+                                    {data.map(category => (
+                                        <SoftwareSection
+                                            key={category.id}
+                                            data={category}
+                                            onCardClick={handleHomePageContentUpdate}
+                                        />
+                                    ))}
+                                </div>
+                            ) : (
+                                <div className={"SoftwareOpenedDiv"}>
+                                    <SoftwarePage
+                                        data={homePageContent}
+                                        onCardClick={handleHomePageContentUpdate}
+                                    />
+                                </div>
+                            )}
+
 
                         </Scrollbar>
 

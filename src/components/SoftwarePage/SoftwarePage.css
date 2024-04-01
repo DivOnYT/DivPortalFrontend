@@ -1,0 +1,48 @@
+.SoftwarePage {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    padding-top: 10px;
+    padding-right: 10px;
+    gap: 30px;
+}
+
+.SoftwarePage .header {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    background-color: var(--third-color);
+    border-radius: var(--border-radius);
+}
+
+.SoftwarePage .header .GoBack {
+    margin-left: 10px;
+    cursor: pointer;
+}
+
+.SoftwarePage .header .HeaderLeft .SoftwarePageTitle {
+    font-family: var(--font-family);
+    font-weight: var(--weight-regular);
+    font-size: 30px;
+    color: var(--white);
+}
+
+.SoftwarePage .content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+.SoftwarePage .content .contentDescription {
+
+    background-color: var(--third-color);
+    border-radius: var(--border-radius);
+    width: 50%;
+
+}
+
