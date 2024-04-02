@@ -5,12 +5,13 @@
   --secondary-color: #1e1f22;
   --third-color: #393d48;
   --fourth-color: #939AA3;
-  --white: #FFF;
+  --white: #EEE6D8;
   --border-radius: 10px;
   --weight-medium: medium;
   --weight-bold: bold;
   --weight-semibold: 600;
   --weight-regular: 400;
+  --weight-semiregular: 200;
   --font-family: "Roboto", sans-serif;
 }
 
