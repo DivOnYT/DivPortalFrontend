@@ -1,7 +1,6 @@
 .SoftwarePage {
     display: flex;
     width: 100%;
-    height: 100%;
     flex-direction: column;
     padding-top: 10px;
     padding-right: 10px;
@@ -32,11 +31,10 @@
 
 .SoftwarePage .content {
     width: 100%;
-    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 70px;
+    gap: 50px;
 }
 
 .SoftwarePage .content .imageDescription {
@@ -45,12 +43,14 @@
     align-items: center;
     justify-content: center;
     width: 100%;
-    height: 100%;
+    margin: auto;
 }
 
 .SoftwarePage .content .imageDescription .image {
+    display: inline-block;
     width: 100%;
-    height: 100%;
+    margin: auto;
+    position: relative;
 }
 
 .SoftwarePage .content .contentDescriptionDiv {
