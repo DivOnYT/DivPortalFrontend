@@ -1,16 +1,11 @@
 import React, {useState} from 'react';
-import { BsChevronLeft } from "react-icons/bs";
+import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
 import "./SoftwarePage.css"
 import {Image} from "react-bootstrap";
-
-import Slider from 'react-slick';
-import 'slick-carousel/slick/slick.css';
-import 'slick-carousel/slick/slick-theme.css';
 
 import Star from "../../../assets/star.png"
 import Pokemon from "../../../assets/pokemonLogo.png"
 import PokemonAsset from "../../../assets/pokemon.png"
-import CSGO from "../../../assets/csgo.png"
 
 const SoftwarePage = ({ data, onCardClick }) => {
     const [isHoveredGoBack, setIsHoveredGoBack] = useState(false);
@@ -18,22 +13,6 @@ const SoftwarePage = ({ data, onCardClick }) => {
         <Image key={index} src={Star} alt="Star" width={30} height={30}/>
 
     ));
-
-    const images = [
-        PokemonAsset,
-        Pokemon,
-        CSGO
-    ]
-
-    const settings = {
-        infinite: true,
-        slidesToShow: 1,
-        slidesToScroll: 1,
-        arrows: false,
-        dots: false,
-        autoplay: true,
-        speed: 2500,
-    };
 
     const handleHoverGoBack = (hover) => {
         setIsHoveredGoBack(h => hover)
@@ -53,22 +32,21 @@ const SoftwarePage = ({ data, onCardClick }) => {
             </div>
             <div className={"content"}>
                 <div className={"imageDescription"}>
+                    <div>
+                        <BsChevronLeft size={40} color={"var(--fourth-color)"}/>
+                    </div>
 
                     <div className={"image"}>
-                        <Slider {...settings} style={{
+                        <Image src={PokemonAsset} alt={"ImageDescriptions"} style={{
+                            display: "block",
+                            margin: "auto",
                             borderRadius: "var(--border-radius)",
                             width: "80%",
-                            margin: "auto",
-                        }}>
-                            {images.map((image, index) => (
-                                <Image
-                                    key={index}
-                                    src={image}
-                                    alt={`Slide ${index + 1}`}
-                                    height={"700px"}
-                                />)
-                            )}
-                        </Slider>
+                            height: "80%"
+                        }}/>
+                    </div>
+                    <div>
+                        <BsChevronRight size={40} color={"var(--fourth-color)"}/>
                     </div>
 
                 </div>
@@ -104,7 +82,6 @@ const SoftwarePage = ({ data, onCardClick }) => {
 
         </div>
     );
-
 
 }
 

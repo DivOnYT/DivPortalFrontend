@@ -230,11 +230,10 @@ const Home = () => {
                                 width: "100%",
                                 height: "clamp(96%, 96%, 98%)",
                                 display: "flex",
-                                gap: 60,
+                                gap: 60
                             }}
                             trackYProps={{style: {backgroundColor: "var(--third-color)"}}}
                             thumbYProps={{style: {backgroundColor: "var(--main-color)", opacity: "0.5"}}}
-                            noScrollX={true}
                         >
 
                             {homePageContent === null ? (
