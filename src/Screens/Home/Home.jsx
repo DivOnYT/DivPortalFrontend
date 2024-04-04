@@ -1,9 +1,9 @@
 import React, {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
-import { DotLoader, PulseLoader } from 'react-spinners';
 import { Scrollbar } from 'react-scrollbars-custom';
 import SoftwareSection from "../../components/SoftwareSection/SoftwareSection.jsx";
+import SoftwareProvider from "../../components/SoftwareContext/SoftwareContext.js"
 
 import SoftwarePage from "../../components/SoftwarePage/SoftwarePage.jsx";
 
@@ -174,20 +174,7 @@ const Home = () => {
     }
 
     return (
-        <div className={"HomeDiv"}>
-            {isLoading &&
-                <div className={"LoadingFrame"}>
-                    <div style={{margin: "auto"}}>
-                        <DotLoader loading={isLoading} color={"#FFF"} size={100}/>
-                    </div>
-                    <div className={"LoadingText"}>
-                        <h1>Loading</h1>
-                        <PulseLoader style={{verticalAlign: 'middle', marginBottom: '-25px'}} color={'#FFF'}
-                                     size={10}/>
-                    </div>
-                </div>
-            }
-            {!isLoading &&
+            <div className={"HomeDiv"}>
                 <div className={"HomePage"}>
                     <div className={"LeftCategory"}>
 
@@ -275,9 +262,9 @@ const Home = () => {
                     </motion.div>
 
                 </div>
-            }
-        </div>
+            </div>
     );
+
 
 }
 
