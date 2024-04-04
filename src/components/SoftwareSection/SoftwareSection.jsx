@@ -25,7 +25,6 @@ const SoftwareSection = ({ data, onCardClick  }) => {
                 setShowScrollLeftButton(scroll => true);
             } else if (scrollPosition === 0) {
                 setShowScrollLeftButton(scroll => false);
-                console.log(scrollPosition)
             }
         }
     }, [scrollPosition, containerRef.current, softwareCardWidth]);
@@ -34,7 +33,7 @@ const SoftwareSection = ({ data, onCardClick  }) => {
         if (containerRef.current) {
             const remainingScroll = containerRef.current.scrollWidth - containerRef.current.clientWidth - scrollPosition;
             if (remainingScroll <= 4 * softwareCardWidth) {
-                console.log("Il reste 4 SoftwareCards à scroller");
+
             }
         }
     }, [scrollPosition]);

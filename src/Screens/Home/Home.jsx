@@ -1,9 +1,11 @@
 import React, {useState, useEffect} from 'react';
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../components/AuthContext/AuthContext.js"
+import { DotLoader, PulseLoader } from 'react-spinners';
 import { Scrollbar } from 'react-scrollbars-custom';
 import SoftwareSection from "../../components/SoftwareSection/SoftwareSection.jsx";
-import SoftwareProvider from "../../components/SoftwareContext/SoftwareContext.js"
+
+import {SoftwareProvider} from "../../components/SoftwareContext/SoftwareContext.js"
 
 import SoftwarePage from "../../components/SoftwarePage/SoftwarePage.jsx";
 
@@ -25,7 +27,7 @@ const Home = () => {
     const [isLoading, setIsLoading] = useState(true);
     const [username, setUsername] = useState("Côme")
 
-    const [homePageContent, setHomePageContent] = useState("test")
+    const [homePageContent, setHomePageContent] = useState(null)
 
     const { setEmail, setPassword, password, email } = useAuth()
 
@@ -149,7 +151,6 @@ const Home = () => {
             ]
         }
     ];
-    console.log(homePageContent)
 
     const handleHomePageContentUpdate = (content) => {
         setHomePageContent(h => content);
@@ -174,7 +175,8 @@ const Home = () => {
     }
 
     return (
-            <div className={"HomeDiv"}>
+        <div className={"HomeDiv"}>
+            <SoftwareProvider>
                 <div className={"HomePage"}>
                     <div className={"LeftCategory"}>
 
@@ -261,9 +263,10 @@ const Home = () => {
                     </motion.div>
 
                 </div>
-            </div>
-    );
+            </SoftwareProvider>
 
+        </div>
+    );
 
 }
 

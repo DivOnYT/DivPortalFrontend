@@ -33,11 +33,9 @@ export const AuthProvider = ({children}) => {
   }, [token, TokenCRSF, navigate]);
 
   useEffect(() => {
-    console.log(password, email);
 
 
     if (password == "" && email == "") {
-      console.log("Supprimé")
       setToken(t => null)
       setCRSFToken(c => null)
       setErrorMessage(e => null)
@@ -154,7 +152,6 @@ export const AuthProvider = ({children}) => {
                 setErrorMessage(data.message);
 
                 ipcRenderer.send('save-credentials', "", "");
-                console.log("Removed password because not found");
               }
             })
 
@@ -198,7 +195,6 @@ export const AuthProvider = ({children}) => {
               setToken(t => data.token);
               if (stayLogged) {
                 ipcRenderer.send('save-credentials', email, password);
-                console.log("Successfully stored email and passwords")
               }
               navigate("/home");
             } else {
