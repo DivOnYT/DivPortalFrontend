@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
+import {DotLoader, PulseLoader} from "react-spinners";
+
+import "./Loading.css"
 const { ipcRenderer } = window.require('electron');
 
 
@@ -11,6 +14,9 @@ export const AuthProvider = ({children}) => {
   const [token, setToken] = useState(null);
   const [TokenCRSF, setCRSFToken] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
+
+  const [isLogged, setIsLogged] = useState(false)
 
   const [savedMail, setSavedMail] = useState("")
   const [savedPassword, setSavedPassword] = useState("")
@@ -24,13 +30,42 @@ export const AuthProvider = ({children}) => {
 
   const [ErrorMessage, setErrorMessage] = useState(null);
 
+  const [isLoading, setIsLoading] = useState(false);
+
+  const [softwareData, setSoftwareData] = useState([]);
+
+  const [homePageShowed, setHomePageShowed] = useState(false);
 
   useEffect(() => {
-    if (token && TokenCRSF) {
+    const fetchData = async () => {
+      try {
+        const response = await fetch(apiRoute + '/load');
+        if (!response.ok) {
+          throw new Error('Network response was not ok');
+        }
+        const data = await response.json();
+        setSoftwareData(data);
+        setIsLoading(i => false);
+      } catch (error) {
+        console.error('Error fetching data:', error);
+        setIsLoading(i => false);
+      }
+    };
+
+    if (homePageShowed && isLogged) {
+      fetchData();
+    }
+  }, [homePageShowed]);
+
+
+  useEffect(() => {
+    if (token && TokenCRSF && isLogged) {
       navigate('/home');
+    } else if (!isLogged && location.pathname !== "/register"){
+      navigate("/")
     }
 
-  }, [token, TokenCRSF, navigate]);
+  }, [token, TokenCRSF, navigate, isLogged]);
 
   useEffect(() => {
 
@@ -45,6 +80,7 @@ export const AuthProvider = ({children}) => {
       setSavedMail(s => "")
       setSavedPassword(s => "")
       navigate("/")
+      setIsLogged(i => false)
     }
 
   }, [password, email]);
@@ -95,6 +131,7 @@ export const AuthProvider = ({children}) => {
       setErrorMessage("Please enter a longer password.")
       return;
     }
+    setIsLoading(i => false)
 
     const formData = {
       username: username,
@@ -117,9 +154,11 @@ export const AuthProvider = ({children}) => {
               setCRSFToken(c => data.CSRFToken);
               setToken(t => data.token);
               navigate("/home");
+              setIsLogged(i => true)
             } else {
               setErrorMessage(data.message);
             }
+
           })
 
     } catch (error) {
@@ -128,6 +167,7 @@ export const AuthProvider = ({children}) => {
   };
 
   const handleAutoLogin = async () => {
+    setIsLoading(i => false)
     if (savedMail && savedPassword) {
       const formData = {
         email: savedMail,
@@ -148,6 +188,7 @@ export const AuthProvider = ({children}) => {
                 setCRSFToken(c => data.CSRFToken);
                 setToken(t => data.token);
                 navigate("/home");
+                setIsLogged(i => true)
               } else {
                 setErrorMessage(data.message);
 
@@ -179,6 +220,8 @@ export const AuthProvider = ({children}) => {
       password: password,
     };
 
+    setIsLoading(i => false)
+
     try {
       const response = await fetch(apiRoute + '/login', {
         method: 'POST',
@@ -197,10 +240,12 @@ export const AuthProvider = ({children}) => {
                 ipcRenderer.send('save-credentials', email, password);
               }
               navigate("/home");
+              setIsLogged(i => true)
             } else {
               setErrorMessage(data.message);
             }
           })
+
 
     } catch (error) {
       console.error('Error:', error);
@@ -225,9 +270,28 @@ export const AuthProvider = ({children}) => {
             username,
             setUsername,
             conditions,
-            setConditions
+            setConditions,
+            softwareData,
+            homePageShowed,
+            setHomePageShowed
           }}>
-        {children}
+        {isLoading ? (
+            <div className={"LoadFrame"}>
+              <div className={"LoadingFrame"}>
+                <div style={{margin: "auto"}}>
+                  <DotLoader loading={isLoading} color={"#FFF"} size={100}/>
+                </div>
+                <div className={"LoadingText"}>
+                  <h1>Loading</h1>
+                  <PulseLoader style={{verticalAlign: 'middle', marginBottom: '-25px'}} color={'#FFF'} size={10}/>
+                </div>
+              </div>
+
+            </div>
+
+        ) : (
+            children
+        )}
       </AuthContext.Provider>
   );
 };

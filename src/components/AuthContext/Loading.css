@@ -1,0 +1,35 @@
+.LoadFrame {
+    background: var(--secondary-color);
+    width: 100%;
+    height: 100%;
+    display: flex;
+    backdrop-filter: blur(20px);
+    flex-direction: row;
+    align-items: center;
+    margin: auto;
+    z-index: 1;
+}
+
+
+.LoadingFrame {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+    text-align: center;
+}
+
+.LoadingFrame .LoadingText {
+    display:flex;
+    flex-direction: row;
+    margin: auto;
+    align-items: center;
+}
+.LoadingFrame .LoadingText h1 {
+    color: #393d48;
+    font-size: 40px;
+    font-weight: bold;
+    font-family: Calibri;
+    margin-right: 10px;
+    color: #FFF;
+}

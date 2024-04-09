@@ -7,7 +7,6 @@ import Register from "./Screens/Register/Register.jsx";
 import {AuthProvider} from './components/AuthContext/AuthContext.js'
 import './index.css'
 
-import MyImage from "../assets/Logo.png"
 
 const root = createRoot(document.getElementById('root'));
 
@@ -53,5 +52,7 @@ const App = () => {
         </div>
     );
 }
+
+
 
 root.render(<App/>);
