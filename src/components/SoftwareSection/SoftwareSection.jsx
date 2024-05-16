@@ -3,8 +3,8 @@ import "./SoftwareSection.css";
 import SoftwareCard from "../SoftwareCard/SoftwareCard.jsx";
 import { BsChevronRight, BsChevronLeft  } from "react-icons/bs";
 
-const SoftwareSection = ({ data, onCardClick  }) => {
-    const { name, softwares, homePage } = data;
+const SoftwareSection = ({ data }) => {
+    const { Category, cards, homePage } = data;
     const containerRef = useRef();
     const [scrollPosition, setScrollPosition] = useState(0);
     const [showScrollRightButton, setShowScrollRightButton] = useState(false);
@@ -67,16 +67,15 @@ const SoftwareSection = ({ data, onCardClick  }) => {
 
     return (
         <div className={"SoftwareSection"}>
-            <h2 className={"SoftwareSectionTitle"}>{name}</h2>
+            <h2 className={"SoftwareSectionTitle"}>{Category}</h2>
             <div className={"container"} ref={containerRef}>
 
                 <div className={"SoftwareCards"}>
 
-                    {softwares && softwares.map((software, index) => (
+                    {cards && cards.map((software, index) => (
                         <SoftwareCard
                             key={software.id}
                             software={software}
-                            onClick={() => onCardClick(software)}
                         />
                     ))}
                     {showScrollLeftButton &&

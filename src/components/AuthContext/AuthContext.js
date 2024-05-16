@@ -34,7 +34,11 @@ export const AuthProvider = ({children}) => {
 
   const [softwareData, setSoftwareData] = useState([]);
 
+  const [softwareInfos, setSoftwareInfos] = useState(null)
+
   const [homePageShowed, setHomePageShowed] = useState(false);
+
+  console.log(softwareInfos, softwareData)
 
   useEffect(() => {
     const fetchData = async () => {
@@ -252,6 +256,36 @@ export const AuthProvider = ({children}) => {
     }
   }
 
+  const handleResourceLoad = async (id) => {
+    if (isLogged) {
+      try {
+        const response = await fetch(apiRoute + '/load', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(id),
+        });
+
+        await response.json()
+            .then((data) => {
+              if (data.error === undefined) {
+                console.log("Loading id ", id)
+                setSoftwareInfos(data)
+              } else {
+                console.log("There was an error while fetching the data\n", "Error : ", data.error)
+              }
+            })
+      } catch (error) {
+        console.error('Error:', error);
+      }
+    } else {
+      navigate("/home")
+    }
+
+
+  }
+
   return (
       <AuthContext.Provider
           value={{
@@ -262,6 +296,9 @@ export const AuthProvider = ({children}) => {
             handleAutoLogin,
             handleLogin,
             handleRegister,
+            handleResourceLoad,
+            softwareInfos,
+            setSoftwareInfos,
             savedMail,
             savedPassword,
             setPassword,

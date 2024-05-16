@@ -19,14 +19,8 @@ const Home = () => {
     const [isShowed, setIsShowed] = useState(true);
     const [username, setUsername] = useState("Côme");
 
-    const [homePageContent, setHomePageContent] = useState(null);
+    const { setEmail, setPassword, setHomePageShowed, softwareData, softwareInfos } = useAuth();
 
-    const { setEmail, setPassword, setHomePageShowed, softwareData } = useAuth();
-
-
-    const handleHomePageContentUpdate = () => {
-        setHomePageContent(h => "Test")
-    }
 
     useEffect(() => {
         // Mettre à jour le booléen lors du montage du composant
@@ -157,8 +151,6 @@ const Home = () => {
             ]
         }
     ];
-
-    console.log(softwareData)
     const handleShowHideDiv = () => {
         setIsShowed(i => !i)
     }
@@ -233,21 +225,19 @@ const Home = () => {
                         thumbYProps={{style: {backgroundColor: "var(--main-color)", opacity: "0.5"}}}
                     >
 
-                        {homePageContent === null ? (
+                        {softwareInfos === null ? (
                             <div className={"SoftwareSectionDiv"}>
-                                {data.map(category => (
+                                {softwareData.map(category => (
                                     <SoftwareSection
                                         key={category.id}
-                                        data={category}
-                                        onCardClick={handleHomePageContentUpdate}
+                                        data={category.data}
                                     />
                                 ))}
                             </div>
                         ) : (
                             <div className={"SoftwareOpenedDiv"}>
                                 <SoftwarePage
-                                    data={homePageContent}
-                                    onCardClick={setHomePageContent}
+                                    data={softwareInfos}
                                 />
                             </div>
                         )}

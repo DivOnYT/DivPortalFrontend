@@ -2,12 +2,14 @@ import React, {useState} from 'react';
 import { BsChevronLeft, BsChevronRight } from "react-icons/bs";
 import "./SoftwarePage.css"
 import {Image} from "react-bootstrap";
+import {useAuth} from "../AuthContext/AuthContext.js"
 
 import Star from "../../../assets/star.png"
 import Pokemon from "../../../assets/pokemonLogo.png"
 import PokemonAsset from "../../../assets/pokemon.png"
 
-const SoftwarePage = ({ data, onCardClick }) => {
+const SoftwarePage = ({ data }) => {
+    const {setSoftwareInfos} = useAuth()
     const [isHoveredGoBack, setIsHoveredGoBack] = useState(false);
     const stars = Array.from({length: 3}, (_, index) => (
         <Image key={index} src={Star} alt="Star" width={30} height={30}/>
@@ -21,7 +23,7 @@ const SoftwarePage = ({ data, onCardClick }) => {
     return (
         <div className={"SoftwarePage"}>
             <div className={"header"}>
-                <div className={"GoBack"} onClick={() => onCardClick(null)} onMouseEnter={() => handleHoverGoBack(true)}
+                <div className={"GoBack"} onClick={() => setSoftwareInfos(null)} onMouseEnter={() => handleHoverGoBack(true)}
                      onMouseLeave={() => handleHoverGoBack(false)}>
                     <BsChevronLeft size={40} color={isHoveredGoBack ? "var(--white)" : "var(--secondary-color)"}/>
                 </div>
