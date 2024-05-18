@@ -49,8 +49,12 @@
 }
 
 .SoftwarePage .content .imageDescription .image {
-    width: 100%;
-    height: 100%;
+    width: 1000px;
+    height: 580px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
 .SoftwarePage .content .contentDescriptionDiv {
@@ -59,7 +63,6 @@
     width: 100%;
     height: 100%;
     justify-content: flex-start;
-    padding-top: 20px;
 }
 
 .SoftwarePage .content .contentDescriptionDiv .contentDiv .contentDescription {
@@ -130,5 +133,4 @@
     display: flex;
     flex-direction: column;
     width: 50%;
-    gap: 10px;
 }

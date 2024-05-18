@@ -38,8 +38,6 @@ export const AuthProvider = ({children}) => {
 
   const [homePageShowed, setHomePageShowed] = useState(false);
 
-  console.log(softwareInfos, softwareData)
-
   useEffect(() => {
     const fetchData = async () => {
       try {

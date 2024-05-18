@@ -9,7 +9,6 @@ import { useAuth } from "../AuthContext/AuthContext.js"
 
 const SoftwareCard = ({ software }) => {
     const { id, Name, Price, Stars, imageCard, category } = software
-    console.log(id)
 
     const {handleResourceLoad} = useAuth()
 
