@@ -59,5 +59,8 @@
     "react-spinners": "^0.13.8",
     "secure-electron-store": "^4.0.2",
     "secure-ls": "^1.2.6"
+  },
+  "allowScripts": {
+    "electron@29.0.1": true
   }
 }

@@ -69,8 +69,6 @@ Avant de tester l’inscription, la connexion ou le catalogue, démarrez l’API
 4. Depuis l’accueil, parcourez les sections du catalogue et sélectionnez **GET** sur une carte pour demander sa fiche à l’API.
 5. Utilisez **Sign out** pour effacer les identifiants mémorisés et revenir à l’écran de connexion.
 
-La validation côté client exige une adresse e-mail au format reconnu par l’expression régulière de l’application, un nom d’utilisateur d’au moins 5 caractères, un mot de passe d’au moins 7 caractères et l’acceptation des conditions à l’inscription. La validation définitive des comptes doit être assurée par le serveur.
-
 ## API attendue
 
 Toutes les requêtes partent de `http://127.0.0.1:5000`. Les réponses d’authentification sont attendues en JSON.
@@ -82,7 +80,7 @@ Toutes les requêtes partent de `http://127.0.0.1:5000`. Les réponses d’authe
 | `GET` | `/load` | Aucun | Une liste de catégories. Chaque élément doit contenir `data`, lui-même avec `Category` et `cards`. |
 | `POST` | `/load` | Identifiant du logiciel sérialisé en JSON | Une fiche contenant notamment `description`, `moyenne`, `total` et `images` (images encodées en Base64). Une réponse d’erreur peut contenir `error`. |
 
-Chaque carte du catalogue utilise notamment les champs `id`, `Name`, `Price`, `Stars` et `category`. Le client ne transmet actuellement pas le jeton reçu dans les requêtes de chargement du catalogue. Le format exact et les règles d’accès doivent donc être coordonnés avec l’implémentation du serveur.
+Chaque carte du catalogue utilise notamment les champs `id`, `Name`, `Price`, `Stars` et `category`. 
 
 ## Scripts disponibles
 
@@ -94,7 +92,7 @@ Chaque carte du catalogue utilise notamment les champs `id`, `Name`, `Price`, `S
 | `npm run publish` | Lance la commande de publication Electron Forge ; nécessite une configuration de publication appropriée. |
 | `npm run lint` | Affiche un message indiquant qu’aucun linter n’est configuré. |
 
-Les makers déclarés sont Squirrel pour Windows, ZIP pour macOS, DEB et RPM pour Linux. Les formats disponibles dépendent de la plateforme de build et de la configuration de l’environnement. Aucun processus de signature ou de publication n’est défini dans ce dépôt.
+Les makers déclarés sont Squirrel pour Windows, ZIP pour macOS, DEB et RPM pour Linux. Les formats disponibles dépendent de la plateforme de build et de la configuration de l’environnement. 
 
 ## Organisation du dépôt
 
@@ -129,7 +127,6 @@ Les routes de l’interface sont `/` pour la connexion, `/register` pour l’ins
 
 Lorsque l’option **Remember me** est activée, l’application enregistre l’e-mail et le mot de passe dans `electron-store` et les relit au démarrage pour tenter une connexion automatique. Le stockage n’est pas configuré ici avec un mécanisme de chiffrement applicatif. De plus, la configuration Electron actuelle active `nodeIntegration`, désactive `contextIsolation` et ouvre les DevTools au démarrage.
 
-Ces choix conviennent à un état de développement, mais doivent être revus avant toute distribution à des utilisateurs : privilégier une API preload minimale, réactiver l’isolation du contexte, éviter de conserver des mots de passe en clair et supprimer les journaux contenant des identifiants. Le serveur local doit également être considéré comme un composant de confiance distinct.
 
 ## Licence
 
