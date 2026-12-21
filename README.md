@@ -128,6 +128,8 @@ Les routes de l’interface sont `/` pour la connexion, `/register` pour l’ins
 Lorsque l’option **Remember me** est activée, l’application enregistre l’e-mail et le mot de passe dans `electron-store` et les relit au démarrage pour tenter une connexion automatique. Le stockage n’est pas configuré ici avec un mécanisme de chiffrement applicatif. De plus, la configuration Electron actuelle active `nodeIntegration`, désactive `contextIsolation` et ouvre les DevTools au démarrage.
 
 
-## Licence
+## Licence et droits d’auteur
 
-Ce projet est distribué sous licence **MIT**. Consultez le fichier [`LICENSE`](LICENSE) pour en connaître les conditions.
+Le code de ce projet est proposé sous la licence **[PolyForm Noncommercial 1.0.0](LICENSE)**. Elle autorise les usages non commerciaux prévus par ses conditions et n’accorde pas de droit d’usage commercial. Toute copie ou redistribution doit conserver la licence et l’avis `Required Notice` du fichier `LICENSE`.
+
+La licence accorde certains droits d’utilisation ; elle ne transfère pas la titularité des droits d’auteur. L’avis de droit d’auteur identifie DivYT comme titulaire revendiqué pour ce projet. Les contributions de tiers peuvent toutefois être soumises aux droits de leurs auteurs, sauf accord séparé qui en dispose autrement. Les bibliothèques et ressources tierces restent soumises à leurs propres licences.
