@@ -13,7 +13,7 @@ Les captures de l’interface sont référencées dans `docs/images/`.
 | Connexion | ![Écran de connexion DivPortal](docs/images/login.png) |
 | Inscription | ![Écran d’inscription DivPortal](docs/images/register.png) |
 | Accueil et catalogue | ![Catalogue de logiciels DivPortal](docs/images/catalogue.png) |
-| Fiche d’un logiciel | ![Fiche détaillée d’un logiciel dans DivPortal](docs/images/software-details.png) |
+| Fiche d’un logiciel | ![Fiche détaillée d’un logiciel dans DivPortal](docs/images/Desc1.png)(docs/images/Desc2.png) |
 
 ## Fonctionnalités
 
