@@ -38,7 +38,7 @@
     "name": "DivYT",
     "email": "comedhe83@gmail.com"
   },
-  "license": "MIT",
+  "license": "PolyForm-Noncommercial-1.0.0",
   "dependencies": {
     "@electron/remote": "^2.1.2",
     "@emotion/react": "^11.11.4",
